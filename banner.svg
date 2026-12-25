@@ -1,46 +1,82 @@
 <svg width="900" height="280" viewBox="0 0 900 280" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <!-- Core crimson glow -->
-    <radialGradient id="coreGlow" cx="680" cy="140" r="210" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ff1a3c" stop-opacity="0.28"/>
-      <stop offset="50%" stop-color="#6b0012" stop-opacity="0.10"/>
+    <radialGradient id="coreGlow" cx="680" cy="140" r="230" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff1a3c" stop-opacity="0.34"/>
+      <stop offset="45%" stop-color="#6b0012" stop-opacity="0.12"/>
       <stop offset="100%" stop-color="#050001" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- CRT Vignette -->
+    <radialGradient id="vignette" cx="50%" cy="50%" r="65%">
+      <stop offset="55%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.82"/>
     </radialGradient>
 
     <!-- Dark Liquid Glass Fill -->
     <linearGradient id="liquidGlassFill" x1="0" y1="75" x2="0" y2="185" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18"/>
-      <stop offset="28%" stop-color="#2a0309" stop-opacity="0.45"/>
-      <stop offset="52%" stop-color="#050001" stop-opacity="0.72"/>
-      <stop offset="82%" stop-color="#520411" stop-opacity="0.38"/>
-      <stop offset="100%" stop-color="#ff1a3c" stop-opacity="0.22"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="25%" stop-color="#2a0309" stop-opacity="0.5"/>
+      <stop offset="50%" stop-color="#030001" stop-opacity="0.82"/>
+      <stop offset="80%" stop-color="#520411" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ff1a3c" stop-opacity="0.28"/>
     </linearGradient>
 
     <!-- Liquid Glass Specular Rim -->
     <linearGradient id="liquidGlassRim" x1="0" y1="75" x2="480" y2="185" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
-      <stop offset="35%" stop-color="#ff1a3c" stop-opacity="0.45"/>
-      <stop offset="70%" stop-color="#290008" stop-opacity="0.8"/>
-      <stop offset="100%" stop-color="#ff1a3c" stop-opacity="0.6"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65"/>
+      <stop offset="30%" stop-color="#ff1a3c" stop-opacity="0.5"/>
+      <stop offset="68%" stop-color="#1f0006" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ff1a3c" stop-opacity="0.75"/>
     </linearGradient>
 
-    <!-- Liquid Refraction & Specular Filter -->
-    <filter id="liquidGlass" x="-15%" y="-25%" width="130%" height="150%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.018 0.045" numOctaves="2" seed="7" result="noise">
-        <animate attributeName="baseFrequency" values="0.018 0.045;0.024 0.055;0.018 0.045" dur="9s" repeatCount="indefinite"/>
+    <!-- Laser Beam Gradient -->
+    <linearGradient id="laserGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff1a3c" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ff1a3c" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- SHADER 1: 3D Liquid Glass Refraction + Specular Lighting -->
+    <filter id="liquidGlassShader" x="-20%" y="-30%" width="140%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.016 0.042" numOctaves="3" seed="7" result="noise">
+        <animate attributeName="baseFrequency" values="0.016 0.042;0.024 0.058;0.016 0.042" dur="8s" repeatCount="indefinite"/>
       </feTurbulence>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="warped"/>
-      <feGaussianBlur in="warped" stdDeviation="0.6" result="softGlass"/>
-      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.9"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="4.2" xChannelSelector="R" yChannelSelector="G" result="warped"/>
+      <feGaussianBlur in="warped" stdDeviation="1.2" result="blurMap"/>
+      <feSpecularLighting in="blurMap" surfaceScale="3.5" specularConstant="0.85" specularExponent="28" lighting-color="#ff4d6a" result="specOut">
+        <fePointLight x="180" y="65" z="65">
+          <animate attributeName="x" values="60;440;60" dur="7s" repeatCount="indefinite"/>
+        </fePointLight>
+      </feSpecularLighting>
+      <feComposite in="specOut" in2="warped" operator="in" result="specClipped"/>
+      <feDropShadow in="warped" dx="0" dy="8" stdDeviation="6" flood-color="#000000" flood-opacity="0.95" result="shadowed"/>
       <feMerge>
-        <feMergeNode in="softGlass"/>
+        <feMergeNode in="shadowed"/>
+        <feMergeNode in="specClipped"/>
+      </feMerge>
+    </filter>
+
+    <!-- SHADER 2: Chromatic Aberration Glitch Pulse -->
+    <filter id="chromaGlitch" x="-10%" y="-10%" width="120%" height="120%">
+      <feOffset in="SourceGraphic" dx="0" dy="0" result="rLayer">
+        <animate attributeName="dx" values="0;0;3;-2;0;0" keyTimes="0;0.88;0.91;0.94;0.97;1" dur="4.5s" repeatCount="indefinite"/>
+      </feOffset>
+      <feColorMatrix in="rLayer" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.45 0" result="redChannel"/>
+      <feOffset in="SourceGraphic" dx="0" dy="0" result="cLayer">
+        <animate attributeName="dx" values="0;0;-3;2;0;0" keyTimes="0;0.88;0.91;0.94;0.97;1" dur="4.5s" repeatCount="indefinite"/>
+      </feOffset>
+      <feColorMatrix in="cLayer" type="matrix" values="0 0 0 0 0  0 0.9 0 0 0  0 0 1 0 0  0 0 0 0.35 0" result="cyanChannel"/>
+      <feMerge>
+        <feMergeNode in="redChannel"/>
+        <feMergeNode in="cyanChannel"/>
+        <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
 
     <!-- Vertical scan beam gradient -->
     <linearGradient id="scanBeam" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#ff1a3c" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#ff1a3c" stop-opacity="0.09"/>
+      <stop offset="50%" stop-color="#ff1a3c" stop-opacity="0.11"/>
       <stop offset="100%" stop-color="#ff1a3c" stop-opacity="0"/>
     </linearGradient>
 
@@ -55,7 +91,7 @@
 
     <!-- CRT Scanlines -->
     <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="2" fill="#000000" fill-opacity="0.42"/>
+      <rect width="4" height="2" fill="#000000" fill-opacity="0.44"/>
     </pattern>
 
     <!-- Neon Glow Filter -->
@@ -73,66 +109,89 @@
   <rect width="900" height="280" fill="url(#grid)"/>
   <rect width="900" height="280" fill="url(#coreGlow)"/>
 
-  <!-- Liminal Corridor Perspective Architecture -->
+  <!-- Liminal Corridor Perspective Architecture + Flickering Ceiling Lights -->
   <g stroke="#290008" stroke-width="1">
     <line x1="0" y1="0" x2="250" y2="90"/>
     <line x1="0" y1="280" x2="250" y2="190"/>
+    <line x1="500" y1="0" x2="400" y2="90" stroke="#1b0005"/>
+    <line x1="500" y1="280" x2="400" y2="190" stroke="#1b0005"/>
     <line x1="125" y1="45" x2="125" y2="235" stroke="#180004" stroke-dasharray="3 3"/>
     <rect x="250" y="90" width="150" height="100" fill="none"/>
     <rect x="285" y="114" width="80" height="52" fill="none" stroke="#1d0006"/>
     <rect x="308" y="128" width="34" height="24" fill="none" stroke="#360009">
-      <animate attributeName="stroke-opacity" values="0.3;1;0.3" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.2;1;0.2" dur="3.6s" repeatCount="indefinite"/>
     </rect>
   </g>
 
-  <!-- Floating Ambient Data Particles -->
+  <!-- Flickering Fluorescent Tubes in Corridor -->
   <g fill="#ff1a3c">
-    <rect x="190" y="60" width="2" height="2"><animate attributeName="opacity" values="0;0.9;0" dur="3.1s" repeatCount="indefinite"/></rect>
+    <polygon points="150,24 220,24 210,30 160,30" opacity="0.25">
+      <animate attributeName="opacity" values="0.25;0.05;0.3;0.02;0.25" keyTimes="0;0.1;0.15;0.18;1" dur="4.2s" repeatCount="indefinite"/>
+    </polygon>
+    <polygon points="275,72 325,72 320,76 280,76" opacity="0.18">
+      <animate attributeName="opacity" values="0.18;0.35;0.04;0.18" dur="2.9s" repeatCount="indefinite"/>
+    </polygon>
+  </g>
+
+  <!-- Drifting Ash / Static Particles -->
+  <g fill="#ff1a3c">
+    <rect x="190" y="60" width="2" height="2"><animate attributeName="y" values="70;45;70" dur="5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.9;0" dur="3.1s" repeatCount="indefinite"/></rect>
     <rect x="420" y="48" width="2" height="2"><animate attributeName="opacity" values="0;0.8;0" dur="2.4s" begin="0.7s" repeatCount="indefinite"/></rect>
-    <rect x="510" y="220" width="2" height="2"><animate attributeName="opacity" values="0;1;0" dur="3.8s" begin="1.2s" repeatCount="indefinite"/></rect>
+    <rect x="510" y="220" width="2" height="2"><animate attributeName="y" values="230;195;230" dur="6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="3.8s" begin="1.2s" repeatCount="indefinite"/></rect>
     <rect x="360" y="245" width="3" height="1.5"><animate attributeName="opacity" values="0;0.7;0" dur="2.9s" begin="0.3s" repeatCount="indefinite"/></rect>
     <rect x="830" y="55" width="2" height="2"><animate attributeName="opacity" values="0;0.9;0" dur="2.2s" begin="1.5s" repeatCount="indefinite"/></rect>
     <rect x="555" y="95" width="2" height="2"><animate attributeName="opacity" values="0;0.8;0" dur="3.5s" begin="0.9s" repeatCount="indefinite"/></rect>
+    <rect x="95" y="210" width="1.5" height="1.5"><animate attributeName="opacity" values="0;0.85;0" dur="2.7s" begin="0.4s" repeatCount="indefinite"/></rect>
   </g>
 
   <!-- Danmaku Core Assembly (Right Side) -->
   <g transform="translate(680, 140)">
-    <line x1="-135" y1="0" x2="135" y2="0" stroke="#260007" stroke-width="1" stroke-dasharray="2 6"/>
-    <line x1="0" y1="-135" x2="0" y2="135" stroke="#260007" stroke-width="1" stroke-dasharray="2 6"/>
+    <!-- Radar Crosshairs & Ticks -->
+    <line x1="-145" y1="0" x2="145" y2="0" stroke="#260007" stroke-width="1" stroke-dasharray="2 6"/>
+    <line x1="0" y1="-145" x2="0" y2="145" stroke="#260007" stroke-width="1" stroke-dasharray="2 6"/>
 
-    <!-- Expanding Graze Pulse Wave -->
+    <!-- Rotating Laser Beams -->
+    <g opacity="0.55">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="22s" repeatCount="indefinite"/>
+      <polygon points="0,0 150,-6 150,6" fill="url(#laserGrad)"/>
+      <polygon points="0,0 -150,-6 -150,6" fill="url(#laserGrad)"/>
+      <polygon points="0,0 -6,150 6,150" fill="url(#laserGrad)"/>
+      <polygon points="0,0 -6,-150 6,-150" fill="url(#laserGrad)"/>
+    </g>
+
+    <!-- Expanding Graze Pulse Waves -->
     <circle r="20" stroke="#ff1a3c" stroke-width="1.2" fill="none">
-      <animate attributeName="r" from="18" to="128" dur="3.2s" repeatCount="indefinite"/>
-      <animate attributeName="stroke-opacity" values="0.75;0" dur="3.2s" repeatCount="indefinite"/>
+      <animate attributeName="r" from="18" to="135" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.8;0" dur="3s" repeatCount="indefinite"/>
     </circle>
     <circle r="20" stroke="#ff1a3c" stroke-width="0.8" fill="none">
-      <animate attributeName="r" from="18" to="128" dur="3.2s" begin="1.6s" repeatCount="indefinite"/>
-      <animate attributeName="stroke-opacity" values="0.6;0" dur="3.2s" begin="1.6s" repeatCount="indefinite"/>
+      <animate attributeName="r" from="18" to="135" dur="3s" begin="1.5s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.65;0" dur="3s" begin="1.5s" repeatCount="indefinite"/>
     </circle>
 
-    <!-- Ring 1: Outer Spell Circle -->
+    <!-- Ring 1: Outer Spell Circle + 12 Bullets -->
     <g>
       <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="30s" repeatCount="indefinite"/>
-      <circle r="116" stroke="#45000c" stroke-width="1" stroke-dasharray="8 4 2 4"/>
-      <polygon points="0,-108 93.5,54 -93.5,54" stroke="#360009" stroke-width="1" fill="none"/>
-      <polygon points="0,108 93.5,-54 -93.5,-54" stroke="#360009" stroke-width="1" fill="none"/>
+      <circle r="118" stroke="#45000c" stroke-width="1" stroke-dasharray="8 4 2 4"/>
+      <polygon points="0,-110 95.2,55 -95.2,55" stroke="#360009" stroke-width="1" fill="none"/>
+      <polygon points="0,110 95.2,-55 -95.2,-55" stroke="#360009" stroke-width="1" fill="none"/>
       <g filter="url(#glow)">
-        <circle cx="0" cy="-116" r="4.5" fill="#ff1a3c"/><circle cx="0" cy="-116" r="1.8" fill="#ffffff"/>
-        <circle cx="58" cy="-100.5" r="3.5" fill="#ff1a3c"/><circle cx="58" cy="-100.5" r="1.3" fill="#ffffff"/>
-        <circle cx="100.5" cy="-58" r="4.5" fill="#ff1a3c"/><circle cx="100.5" cy="-58" r="1.8" fill="#ffffff"/>
-        <circle cx="116" cy="0" r="3.5" fill="#ff1a3c"/><circle cx="116" cy="0" r="1.3" fill="#ffffff"/>
-        <circle cx="100.5" cy="58" r="4.5" fill="#ff1a3c"/><circle cx="100.5" cy="58" r="1.8" fill="#ffffff"/>
-        <circle cx="58" cy="100.5" r="3.5" fill="#ff1a3c"/><circle cx="58" cy="100.5" r="1.3" fill="#ffffff"/>
-        <circle cx="0" cy="116" r="4.5" fill="#ff1a3c"/><circle cx="0" cy="116" r="1.8" fill="#ffffff"/>
-        <circle cx="-58" cy="100.5" r="3.5" fill="#ff1a3c"/><circle cx="-58" cy="100.5" r="1.3" fill="#ffffff"/>
-        <circle cx="-100.5" cy="58" r="4.5" fill="#ff1a3c"/><circle cx="-100.5" cy="58" r="1.8" fill="#ffffff"/>
-        <circle cx="-116" cy="0" r="3.5" fill="#ff1a3c"/><circle cx="-116" cy="0" r="1.3" fill="#ffffff"/>
-        <circle cx="-100.5" cy="-58" r="4.5" fill="#ff1a3c"/><circle cx="-100.5" cy="-58" r="1.8" fill="#ffffff"/>
-        <circle cx="-58" cy="-100.5" r="3.5" fill="#ff1a3c"/><circle cx="-58" cy="-100.5" r="1.3" fill="#ffffff"/>
+        <circle cx="0" cy="-118" r="4.5" fill="#ff1a3c"/><circle cx="0" cy="-118" r="1.8" fill="#ffffff"/>
+        <circle cx="59" cy="-102.2" r="3.5" fill="#ff1a3c"/><circle cx="59" cy="-102.2" r="1.3" fill="#ffffff"/>
+        <circle cx="102.2" cy="-59" r="4.5" fill="#ff1a3c"/><circle cx="102.2" cy="-59" r="1.8" fill="#ffffff"/>
+        <circle cx="118" cy="0" r="3.5" fill="#ff1a3c"/><circle cx="118" cy="0" r="1.3" fill="#ffffff"/>
+        <circle cx="102.2" cy="59" r="4.5" fill="#ff1a3c"/><circle cx="102.2" cy="59" r="1.8" fill="#ffffff"/>
+        <circle cx="59" cy="102.2" r="3.5" fill="#ff1a3c"/><circle cx="59" cy="102.2" r="1.3" fill="#ffffff"/>
+        <circle cx="0" cy="118" r="4.5" fill="#ff1a3c"/><circle cx="0" cy="118" r="1.8" fill="#ffffff"/>
+        <circle cx="-59" cy="102.2" r="3.5" fill="#ff1a3c"/><circle cx="-59" cy="102.2" r="1.3" fill="#ffffff"/>
+        <circle cx="-102.2" cy="59" r="4.5" fill="#ff1a3c"/><circle cx="-102.2" cy="59" r="1.8" fill="#ffffff"/>
+        <circle cx="-118" cy="0" r="3.5" fill="#ff1a3c"/><circle cx="-118" cy="0" r="1.3" fill="#ffffff"/>
+        <circle cx="-102.2" cy="-59" r="4.5" fill="#ff1a3c"/><circle cx="-102.2" cy="-59" r="1.8" fill="#ffffff"/>
+        <circle cx="-59" cy="-102.2" r="3.5" fill="#ff1a3c"/><circle cx="-59" cy="-102.2" r="1.3" fill="#ffffff"/>
       </g>
     </g>
 
-    <!-- Ring 2: Mid Spiral Array -->
+    <!-- Ring 2: Mid Spiral Array + Diamond Kunai -->
     <g>
       <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="16s" repeatCount="indefinite"/>
       <circle r="76" stroke="#6b0012" stroke-width="1.2" stroke-dasharray="2 5"/>
@@ -151,17 +210,26 @@
 
     <!-- Ring 3: Inner Fast Needle Ring -->
     <g>
-      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="8s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="7s" repeatCount="indefinite"/>
       <circle r="40" stroke="#9e001b" stroke-width="1" stroke-dasharray="10 6"/>
-      <polygon points="0,-44 3,-34 -3,-34" fill="#ff1a3c"/>
-      <polygon points="0,44 3,34 -3,34" fill="#ff1a3c"/>
-      <polygon points="-44,0 -34,3 -34,-3" fill="#ff1a3c"/>
-      <polygon points="44,0 34,3 34,-3" fill="#ff1a3c"/>
+      <polygon points="0,-46 3.5,-34 -3.5,-34" fill="#ff1a3c"/>
+      <polygon points="0,46 3.5,34 -3.5,34" fill="#ff1a3c"/>
+      <polygon points="-46,0 -34,3.5 -34,-3.5" fill="#ff1a3c"/>
+      <polygon points="46,0 34,3.5 34,-3.5" fill="#ff1a3c"/>
+    </g>
+
+    <!-- Target Lock Brackets around Core -->
+    <g stroke="#ff1a3c" stroke-width="1.2" opacity="0.8">
+      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="12s" repeatCount="indefinite"/>
+      <path d="M -26 -16 L -26 -26 L -16 -26"/>
+      <path d="M 16 -26 L 26 -26 L 26 -16"/>
+      <path d="M 26 16 L 26 26 L 16 26"/>
+      <path d="M -16 26 L -26 26 L -26 16"/>
     </g>
 
     <!-- Center Graze Aura & 1px Hitbox Core -->
-    <circle r="20" stroke="#ff1a3c" stroke-width="1" stroke-opacity="0.65">
-      <animate attributeName="r" values="19;22;19" dur="1.8s" repeatCount="indefinite"/>
+    <circle r="19" stroke="#ff1a3c" stroke-width="1" stroke-opacity="0.7">
+      <animate attributeName="r" values="18;21;18" dur="1.6s" repeatCount="indefinite"/>
     </circle>
     <circle r="5" fill="#ff1a3c" filter="url(#glow)"/>
     <circle r="2.2" fill="#ffffff"/>
@@ -173,30 +241,50 @@
   <path d="M 16 238 L 16 264 L 42 264" stroke="#ff1a3c" stroke-width="2"/>
   <path d="M 858 264 L 884 264 L 884 238" stroke="#ff1a3c" stroke-width="2"/>
 
-  <rect x="34" y="32" width="7" height="7" fill="#ff1a3c">
+  <!-- Blinking Sensor Diode -->
+  <rect x="34" y="32" width="7" height="7" fill="#ff1a3c" filter="url(#glow)">
     <animate attributeName="opacity" values="1;0;1" dur="1.2s" repeatCount="indefinite"/>
   </rect>
 
-  <g fill="#45000c">
-    <rect x="22" y="75" width="4" height="1"/><rect x="22" y="95" width="7" height="1"/>
-    <rect x="22" y="115" width="4" height="1"/><rect x="22" y="135" width="7" height="1"/>
-    <rect x="22" y="155" width="4" height="1"/><rect x="22" y="175" width="7" height="1"/>
-    <rect x="22" y="195" width="4" height="1"/>
+  <!-- Left Micro Telemetry Scale -->
+  <g fill="#520411">
+    <rect x="22" y="70" width="4" height="1"/><rect x="22" y="90" width="8" height="1"/>
+    <rect x="22" y="110" width="4" height="1"/><rect x="22" y="130" width="8" height="1"/>
+    <rect x="22" y="150" width="4" height="1"/><rect x="22" y="170" width="8" height="1"/>
+    <rect x="22" y="190" width="4" height="1"/><rect x="22" y="210" width="8" height="1"/>
   </g>
 
-  <!-- Dark Liquid Glass NEKOSYS Title -->
-  <g filter="url(#liquidGlass)">
-    <text x="52" y="168" fill="url(#liquidGlassFill)" stroke="url(#liquidGlassRim)" stroke-width="1.6" font-family="monospace" font-weight="bold" font-size="84" letter-spacing="8">NEKOSYS</text>
+  <!-- Dark Liquid Glass NEKOSYS Title with Specular Shader & Chromatic Glitch -->
+  <g filter="url(#chromaGlitch)">
+    <g filter="url(#liquidGlassShader)">
+      <text x="52" y="168" fill="url(#liquidGlassFill)" stroke="url(#liquidGlassRim)" stroke-width="1.8" font-family="monospace" font-weight="bold" font-size="86" letter-spacing="8">NEKOSYS</text>
+    </g>
+    <!-- Crisp Top Glass Edge Reflection -->
+    <text x="51" y="167" fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="0.7" font-family="monospace" font-weight="bold" font-size="86" letter-spacing="8">NEKOSYS</text>
   </g>
-  <!-- Crisp top glass specular highlight -->
-  <text x="51" y="167" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="0.7" font-family="monospace" font-weight="bold" font-size="84" letter-spacing="8">NEKOSYS</text>
+
+  <!-- Animated Waveform / Equalizer Line (Bottom Left) -->
+  <g transform="translate(52, 232)" fill="#ff1a3c" opacity="0.65">
+    <rect x="0" y="0" width="2" height="6"><animate attributeName="height" values="2;10;3;8;2" dur="0.8s" repeatCount="indefinite"/></rect>
+    <rect x="5" y="0" width="2" height="8"><animate attributeName="height" values="9;2;7;3;9" dur="1.1s" repeatCount="indefinite"/></rect>
+    <rect x="10" y="0" width="2" height="4"><animate attributeName="height" values="3;11;2;9;3" dur="0.7s" repeatCount="indefinite"/></rect>
+    <rect x="15" y="0" width="2" height="9"><animate attributeName="height" values="8;3;10;2;8" dur="1.2s" repeatCount="indefinite"/></rect>
+    <rect x="20" y="0" width="2" height="5"><animate attributeName="height" values="2;9;4;11;2" dur="0.9s" repeatCount="indefinite"/></rect>
+    <rect x="25" y="0" width="2" height="7"><animate attributeName="height" values="10;3;8;2;10" dur="1.0s" repeatCount="indefinite"/></rect>
+    <rect x="30" y="0" width="2" height="3"><animate attributeName="height" values="4;8;2;7;4" dur="0.85s" repeatCount="indefinite"/></rect>
+    <line x1="38" y1="4" x2="210" y2="4" stroke="#360009" stroke-width="1"/>
+    <rect x="38" y="3.5" width="24" height="1.5" fill="#ff1a3c">
+      <animate attributeName="x" values="38;186;38" dur="4s" repeatCount="indefinite"/>
+    </rect>
+  </g>
 
   <!-- Sweeping CRT Scan Beam -->
-  <rect x="0" y="-40" width="900" height="40" fill="url(#scanBeam)">
-    <animate attributeName="y" from="-40" to="280" dur="6s" repeatCount="indefinite"/>
+  <rect x="0" y="-45" width="900" height="45" fill="url(#scanBeam)">
+    <animate attributeName="y" from="-45" to="280" dur="5.5s" repeatCount="indefinite"/>
   </rect>
 
-  <!-- CRT Scanlines & Outer Border -->
+  <!-- CRT Scanlines, Vignette & Outer Border -->
   <rect width="900" height="280" fill="url(#scan)"/>
+  <rect width="900" height="280" fill="url(#vignette)"/>
   <rect x="0.5" y="0.5" width="899" height="279" stroke="#6b0012" stroke-width="1"/>
 </svg>
