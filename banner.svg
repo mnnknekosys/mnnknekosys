@@ -1,16 +1,19 @@
 <svg width="900" height="280" viewBox="0 0 900 280" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <radialGradient id="coreGlow" cx="680" cy="140" r="190" gradientUnits="userSpaceOnUse">
+    <radialGradient id="coreGlow" cx="685" cy="130" r="185" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#ff1a3c" stop-opacity="0.22"/>
-      <stop offset="60%" stop-color="#45000c" stop-opacity="0.08"/>
+      <stop offset="65%" stop-color="#45000c" stop-opacity="0.06"/>
       <stop offset="100%" stop-color="#050001" stop-opacity="0"/>
     </radialGradient>
-    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
-      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1f0006" stroke-width="1"/>
+
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#180004" stroke-width="1"/>
     </pattern>
+
     <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="2" fill="#000000" fill-opacity="0.4"/>
+      <rect width="4" height="2" fill="#000000" fill-opacity="0.35"/>
     </pattern>
+
     <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
       <feGaussianBlur stdDeviation="2.5" result="blur"/>
       <feMerge>
@@ -20,72 +23,65 @@
     </filter>
   </defs>
 
-  <rect width="900" height="280" fill="#050001"/>
-  <rect width="900" height="280" fill="url(#grid)"/>
-  <rect width="900" height="280" fill="url(#coreGlow)"/>
+  <!-- Base & Grid -->
+  <rect width="900" height="260" fill="#050001"/>
+  <rect width="900" height="260" fill="url(#grid)"/>
+  <rect width="900" height="260" fill="url(#coreGlow)"/>
 
-  <g stroke="#290008" stroke-width="1">
-    <line x1="0" y1="0" x2="260" y2="95"/>
-    <line x1="0" y1="280" x2="260" y2="185"/>
-    <rect x="260" y="95" width="140" height="90" fill="none"/>
-    <rect x="295" y="118" width="70" height="44" fill="none" stroke="#1a0005"/>
-  </g>
+  <!-- Minimalist Left Hairline Accent -->
+  <line x1="28" y1="24" x2="28" y2="236" stroke="#ff1a3c" stroke-width="2"/>
+  <line x1="34" y1="24" x2="34" y2="236" stroke="#38000a" stroke-width="1"/>
 
-  <g transform="translate(680, 140)">
+  <!-- Main Kanji + Title Block (Doujin / Zine Typography) -->
+  <text x="54" y="102" fill="#ff1a3c" font-family="serif" font-weight="bold" font-size="68" letter-spacing="4">零階</text>
+  <text x="212" y="66" fill="#6e4e54" font-family="monospace" font-size="11" letter-spacing="3">FLOOR ZERO // 00</text>
+  <text x="212" y="96" fill="#a88288" font-family="serif" font-size="15" letter-spacing="4">無名階層・弾幕開発</text>
+
+  <line x1="54" y1="122" x2="480" y2="122" stroke="#45000c" stroke-width="1"/>
+
+  <text x="54" y="176" fill="#ffffff" font-family="monospace" font-weight="bold" font-size="44" letter-spacing="5">MNNK NEKOSYS</text>
+
+  <text x="56" y="212" fill="#8f6b71" font-family="monospace" font-size="12" letter-spacing="3">TOUHOU-STYLE  /  BREAKCORE  /  HYPERPOP</text>
+  <text x="56" y="232" fill="#52363b" font-family="monospace" font-size="11" letter-spacing="2">mnnknekosys.github.io</text>
+
+  <!-- Animated Danmaku Pattern (Right Side) -->
+  <g transform="translate(685, 130)">
     <g>
       <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="28s" repeatCount="indefinite"/>
-      <circle r="112" stroke="#45000c" stroke-width="1" stroke-dasharray="6 6"/>
-      <polygon points="0,-104 90,52 -90,52" stroke="#360009" stroke-width="1" fill="none"/>
-      <polygon points="0,104 90,-52 -90,-52" stroke="#360009" stroke-width="1" fill="none"/>
+      <circle r="106" stroke="#45000c" stroke-width="1" stroke-dasharray="6 6"/>
+      <polygon points="0,-98 85,49 -85,49" stroke="#360009" stroke-width="1" fill="none"/>
+      <polygon points="0,98 85,-49 -85,-49" stroke="#360009" stroke-width="1" fill="none"/>
       <g filter="url(#glow)">
-        <circle cx="0" cy="-112" r="4.5" fill="#ff1a3c"/><circle cx="0" cy="-112" r="1.8" fill="#ffffff"/>
-        <circle cx="97" cy="-56" r="4.5" fill="#ff1a3c"/><circle cx="97" cy="-56" r="1.8" fill="#ffffff"/>
-        <circle cx="97" cy="56" r="4.5" fill="#ff1a3c"/><circle cx="97" cy="56" r="1.8" fill="#ffffff"/>
-        <circle cx="0" cy="112" r="4.5" fill="#ff1a3c"/><circle cx="0" cy="112" r="1.8" fill="#ffffff"/>
-        <circle cx="-97" cy="56" r="4.5" fill="#ff1a3c"/><circle cx="-97" cy="56" r="1.8" fill="#ffffff"/>
-        <circle cx="-97" cy="-56" r="4.5" fill="#ff1a3c"/><circle cx="-97" cy="-56" r="1.8" fill="#ffffff"/>
+        <circle cx="0" cy="-106" r="4.5" fill="#ff1a3c"/><circle cx="0" cy="-106" r="1.8" fill="#ffffff"/>
+        <circle cx="92" cy="-53" r="4.5" fill="#ff1a3c"/><circle cx="92" cy="-53" r="1.8" fill="#ffffff"/>
+        <circle cx="92" cy="53" r="4.5" fill="#ff1a3c"/><circle cx="92" cy="53" r="1.8" fill="#ffffff"/>
+        <circle cx="0" cy="106" r="4.5" fill="#ff1a3c"/><circle cx="0" cy="106" r="1.8" fill="#ffffff"/>
+        <circle cx="-92" cy="53" r="4.5" fill="#ff1a3c"/><circle cx="-92" cy="53" r="1.8" fill="#ffffff"/>
+        <circle cx="-92" cy="-53" r="4.5" fill="#ff1a3c"/><circle cx="-92" cy="-53" r="1.8" fill="#ffffff"/>
       </g>
     </g>
 
     <g>
       <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="16s" repeatCount="indefinite"/>
-      <circle r="64" stroke="#6b0012" stroke-width="1.2" stroke-dasharray="2 4"/>
+      <circle r="60" stroke="#6b0012" stroke-width="1.2" stroke-dasharray="2 4"/>
       <g filter="url(#glow)">
-        <circle cx="0" cy="-64" r="3.8" fill="#ff1a3c"/><circle cx="0" cy="-64" r="1.4" fill="#ffffff"/>
-        <circle cx="45" cy="-45" r="3.8" fill="#ff1a3c"/><circle cx="45" cy="-45" r="1.4" fill="#ffffff"/>
-        <circle cx="64" cy="0" r="3.8" fill="#ff1a3c"/><circle cx="64" cy="0" r="1.4" fill="#ffffff"/>
-        <circle cx="45" cy="45" r="3.8" fill="#ff1a3c"/><circle cx="45" cy="45" r="1.4" fill="#ffffff"/>
-        <circle cx="0" cy="64" r="3.8" fill="#ff1a3c"/><circle cx="0" cy="64" r="1.4" fill="#ffffff"/>
-        <circle cx="-45" cy="45" r="3.8" fill="#ff1a3c"/><circle cx="-45" cy="45" r="1.4" fill="#ffffff"/>
-        <circle cx="-64" cy="0" r="3.8" fill="#ff1a3c"/><circle cx="-64" cy="0" r="1.4" fill="#ffffff"/>
-        <circle cx="-45" cy="-45" r="3.8" fill="#ff1a3c"/><circle cx="-45" cy="-45" r="1.4" fill="#ffffff"/>
+        <circle cx="0" cy="-60" r="3.8" fill="#ff1a3c"/><circle cx="0" cy="-60" r="1.4" fill="#ffffff"/>
+        <circle cx="42" cy="-42" r="3.8" fill="#ff1a3c"/><circle cx="42" cy="-42" r="1.4" fill="#ffffff"/>
+        <circle cx="60" cy="0" r="3.8" fill="#ff1a3c"/><circle cx="60" cy="0" r="1.4" fill="#ffffff"/>
+        <circle cx="42" cy="42" r="3.8" fill="#ff1a3c"/><circle cx="42" cy="42" r="1.4" fill="#ffffff"/>
+        <circle cx="0" cy="60" r="3.8" fill="#ff1a3c"/><circle cx="0" cy="60" r="1.4" fill="#ffffff"/>
+        <circle cx="-42" cy="42" r="3.8" fill="#ff1a3c"/><circle cx="-42" cy="42" r="1.4" fill="#ffffff"/>
+        <circle cx="-60" cy="0" r="3.8" fill="#ff1a3c"/><circle cx="-60" cy="0" r="1.4" fill="#ffffff"/>
+        <circle cx="-42" cy="-42" r="3.8" fill="#ff1a3c"/><circle cx="-42" cy="-42" r="1.4" fill="#ffffff"/>
       </g>
     </g>
 
-    <circle r="22" stroke="#ff1a3c" stroke-width="1" stroke-opacity="0.5"/>
+    <circle r="20" stroke="#ff1a3c" stroke-width="1" stroke-opacity="0.5"/>
     <circle r="4.5" fill="#ff1a3c" filter="url(#glow)"/>
     <circle r="2" fill="#ffffff"/>
   </g>
 
-  <text x="455" y="195" fill="#180004" font-family="serif" font-weight="bold" font-size="150">零階</text>
-
-  <path d="M 16 40 L 16 16 L 40 16" stroke="#ff1a3c" stroke-width="2"/>
-  <path d="M 860 16 L 884 16 L 884 40" stroke="#ff1a3c" stroke-width="2"/>
-  <path d="M 16 240 L 16 264 L 40 264" stroke="#ff1a3c" stroke-width="2"/>
-  <path d="M 860 264 L 884 264 L 884 240" stroke="#ff1a3c" stroke-width="2"/>
-
-  <rect x="40" y="34" width="8" height="8" fill="#ff1a3c">
-    <animate attributeName="opacity" values="1;0;1" dur="1.4s" repeatCount="indefinite"/>
-  </rect>
-  <text x="56" y="42" fill="#8f6b71" font-family="monospace" font-size="12" letter-spacing="2">REC // SECTOR_00 // LIMINAL_COMPLEX</text>
-
-  <text x="40" y="128" fill="#ffffff" font-family="monospace" font-weight="bold" font-size="48" letter-spacing="4">MNNK NEKOSYS</text>
-  <text x="42" y="162" fill="#ff1a3c" font-family="monospace" font-weight="bold" font-size="16" letter-spacing="3">SOUND ARCHIVE &amp; DANMAKU DEV</text>
-
-  <line x1="40" y1="184" x2="490" y2="184" stroke="#45000c" stroke-width="1"/>
-  <text x="40" y="210" fill="#a88288" font-family="monospace" font-size="12" letter-spacing="1.5">TOUHOU-STYLE  ·  BREAKCORE  ·  HYPERPOP</text>
-  <text x="40" y="232" fill="#6e4e54" font-family="monospace" font-size="11" letter-spacing="1">PROJECT: FLOOR ZERO // SOUL ROULETTE</text>
-
-  <rect width="900" height="280" fill="url(#scan)"/>
-  <rect x="0.5" y="0.5" width="899" height="279" stroke="#6b0012" stroke-width="1"/>
+  <!-- Scanlines & Border -->
+  <rect width="900" height="260" fill="url(#scan)"/>
+  <rect x="0.5" y="0.5" width="899" height="259" stroke="#6b0012" stroke-width="1"/>
 </svg>
