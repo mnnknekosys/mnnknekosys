@@ -1,19 +1,16 @@
-xmlns="http:// www. w3. org /2000/svg"
+<svg width="900" height="280" viewBox="0 0 900 280" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <radialGradient id="coreGlow" cx="680" cy="140" r="190" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#ff1a3c" stop-opacity="0.22"/>
       <stop offset="60%" stop-color="#45000c" stop-opacity="0.08"/>
       <stop offset="100%" stop-color="#050001" stop-opacity="0"/>
     </radialGradient>
-
     <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
       <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1f0006" stroke-width="1"/>
     </pattern>
-
     <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
       <rect width="4" height="2" fill="#000000" fill-opacity="0.4"/>
     </pattern>
-
     <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
       <feGaussianBlur stdDeviation="2.5" result="blur"/>
       <feMerge>
