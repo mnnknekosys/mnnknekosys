@@ -1,14 +1,14 @@
 <div align="center">
 
-<img src="./banner.svg" alt="MNNK NEKOSYS — 零階" width="100%" />
+![MNNK NEKOSYS](./banner.svg)
 
-<br/><br/>
+<br/>
 
-<a href="https://github.io"><img src="https://shields.io" alt="Site"/></a>
-<a href="https://soundcloud.com"><img src="https://shields.io" alt="SoundCloud"/></a>
-<a href="https://youtube.com"><img src="https://shields.io" alt="YouTube"/></a>
-<a href="https://t.me"><img src="https://shields.io" alt="Telegram"/></a>
-<a href="https://x.com"><img src="https://shields.io" alt="X"/></a>
+[![Site](https://shields.io)](https://github.io)
+[![SoundCloud](https://shields.io)](https://soundcloud.com)
+[![YouTube](https://shields.io)](https://youtube.com)
+[![Telegram](https://shields.io)](https://t.me)
+[![X](https://shields.io)](https://x.com)
 
 </div>
 
@@ -39,7 +39,8 @@
 
 <br/>
 
-<img src="https://vercel.app" height="160" alt="Stats" />
-<img src="https://demolab.com" height="160" alt="Streak" />
+![Stats](https://vercel.app)
+
+![Streak](https://demolab.com)
 
 </div>
