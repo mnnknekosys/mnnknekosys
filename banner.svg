@@ -1,17 +1,35 @@
 <svg width="900" height="280" viewBox="0 0 900 280" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <radialGradient id="coreGlow" cx="680" cy="140" r="190" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ff1a3c" stop-opacity="0.22"/>
-      <stop offset="60%" stop-color="#45000c" stop-opacity="0.08"/>
+    <!-- Core crimson glow -->
+    <radialGradient id="coreGlow" cx="680" cy="140" r="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff1a3c" stop-opacity="0.28"/>
+      <stop offset="50%" stop-color="#6b0012" stop-opacity="0.10"/>
       <stop offset="100%" stop-color="#050001" stop-opacity="0"/>
     </radialGradient>
+
+    <!-- Vertical scan beam gradient -->
+    <linearGradient id="scanBeam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff1a3c" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ff1a3c" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#ff1a3c" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Primary & sub grids -->
+    <pattern id="subGrid" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M 12 0 L 0 0 0 12" fill="none" stroke="#110003" stroke-width="0.6"/>
+    </pattern>
     <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
-      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1f0006" stroke-width="1"/>
+      <rect width="36" height="36" fill="url(#subGrid)"/>
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#220007" stroke-width="1"/>
     </pattern>
+
+    <!-- CRT Scanlines -->
     <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="2" fill="#000000" fill-opacity="0.4"/>
+      <rect width="4" height="2" fill="#000000" fill-opacity="0.42"/>
     </pattern>
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+
+    <!-- Neon Glow Filter -->
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
       <feGaussianBlur stdDeviation="2.5" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
@@ -20,72 +38,163 @@
     </filter>
   </defs>
 
+  <!-- Base Layers -->
   <rect width="900" height="280" fill="#050001"/>
   <rect width="900" height="280" fill="url(#grid)"/>
   <rect width="900" height="280" fill="url(#coreGlow)"/>
 
+  <!-- Liminal Corridor Perspective Architecture -->
   <g stroke="#290008" stroke-width="1">
-    <line x1="0" y1="0" x2="260" y2="95"/>
-    <line x1="0" y1="280" x2="260" y2="185"/>
-    <rect x="260" y="95" width="140" height="90" fill="none"/>
-    <rect x="295" y="118" width="70" height="44" fill="none" stroke="#1a0005"/>
+    <line x1="0" y1="0" x2="250" y2="90"/>
+    <line x1="0" y1="280" x2="250" y2="190"/>
+    <line x1="125" y1="45" x2="125" y2="235" stroke="#180004" stroke-dasharray="3 3"/>
+    <rect x="250" y="90" width="150" height="100" fill="none"/>
+    <rect x="285" y="114" width="80" height="52" fill="none" stroke="#1d0006"/>
+    <rect x="308" y="128" width="34" height="24" fill="none" stroke="#360009">
+      <animate attributeName="stroke-opacity" values="0.3;1;0.3" dur="4s" repeatCount="indefinite"/>
+    </rect>
   </g>
 
+  <!-- Floating Ambient Data Particles -->
+  <g fill="#ff1a3c">
+    <rect x="190" y="60" width="2" height="2"><animate attributeName="opacity" values="0;0.9;0" dur="3.1s" repeatCount="indefinite"/></rect>
+    <rect x="420" y="48" width="2" height="2"><animate attributeName="opacity" values="0;0.8;0" dur="2.4s" begin="0.7s" repeatCount="indefinite"/></rect>
+    <rect x="510" y="220" width="2" height="2"><animate attributeName="opacity" values="0;1;0" dur="3.8s" begin="1.2s" repeatCount="indefinite"/></rect>
+    <rect x="360" y="245" width="3" height="1.5"><animate attributeName="opacity" values="0;0.7;0" dur="2.9s" begin="0.3s" repeatCount="indefinite"/></rect>
+    <rect x="830" y="55" width="2" height="2"><animate attributeName="opacity" values="0;0.9;0" dur="2.2s" begin="1.5s" repeatCount="indefinite"/></rect>
+    <rect x="555" y="95" width="2" height="2"><animate attributeName="opacity" values="0;0.8;0" dur="3.5s" begin="0.9s" repeatCount="indefinite"/></rect>
+  </g>
+
+  <!-- Large Kanji Watermark -->
+  <text x="445" y="196" fill="#180004" stroke="#2d0008" stroke-width="0.8" font-family="serif" font-weight="bold" font-size="152">零階</text>
+
+  <!-- Danmaku Core Assembly (Right Side) -->
   <g transform="translate(680, 140)">
+    <!-- Radar Crosshairs & Degree Ticks -->
+    <line x1="-135" y1="0" x2="135" y2="0" stroke="#260007" stroke-width="1" stroke-dasharray="2 6"/>
+    <line x1="0" y1="-135" x2="0" y2="135" stroke="#260007" stroke-width="1" stroke-dasharray="2 6"/>
+
+    <!-- Expanding Graze Pulse Wave -->
+    <circle r="20" stroke="#ff1a3c" stroke-width="1.2" fill="none">
+      <animate attributeName="r" from="18" to="128" dur="3.2s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.75;0" dur="3.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="20" stroke="#ff1a3c" stroke-width="0.8" fill="none">
+      <animate attributeName="r" from="18" to="128" dur="3.2s" begin="1.6s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.6;0" dur="3.2s" begin="1.6s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Ring 1: Outer Spell Circle (Clockwise, 30s) -->
     <g>
-      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="28s" repeatCount="indefinite"/>
-      <circle r="112" stroke="#45000c" stroke-width="1" stroke-dasharray="6 6"/>
-      <polygon points="0,-104 90,52 -90,52" stroke="#360009" stroke-width="1" fill="none"/>
-      <polygon points="0,104 90,-52 -90,-52" stroke="#360009" stroke-width="1" fill="none"/>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="30s" repeatCount="indefinite"/>
+      <circle r="116" stroke="#45000c" stroke-width="1" stroke-dasharray="8 4 2 4"/>
+      <polygon points="0,-108 93.5,54 -93.5,54" stroke="#360009" stroke-width="1" fill="none"/>
+      <polygon points="0,108 93.5,-54 -93.5,-54" stroke="#360009" stroke-width="1" fill="none"/>
+      <!-- 12 Outer Bullets -->
       <g filter="url(#glow)">
-        <circle cx="0" cy="-112" r="4.5" fill="#ff1a3c"/><circle cx="0" cy="-112" r="1.8" fill="#ffffff"/>
-        <circle cx="97" cy="-56" r="4.5" fill="#ff1a3c"/><circle cx="97" cy="-56" r="1.8" fill="#ffffff"/>
-        <circle cx="97" cy="56" r="4.5" fill="#ff1a3c"/><circle cx="97" cy="56" r="1.8" fill="#ffffff"/>
-        <circle cx="0" cy="112" r="4.5" fill="#ff1a3c"/><circle cx="0" cy="112" r="1.8" fill="#ffffff"/>
-        <circle cx="-97" cy="56" r="4.5" fill="#ff1a3c"/><circle cx="-97" cy="56" r="1.8" fill="#ffffff"/>
-        <circle cx="-97" cy="-56" r="4.5" fill="#ff1a3c"/><circle cx="-97" cy="-56" r="1.8" fill="#ffffff"/>
+        <circle cx="0" cy="-116" r="4.5" fill="#ff1a3c"/><circle cx="0" cy="-116" r="1.8" fill="#ffffff"/>
+        <circle cx="58" cy="-100.5" r="3.5" fill="#ff1a3c"/><circle cx="58" cy="-100.5" r="1.3" fill="#ffffff"/>
+        <circle cx="100.5" cy="-58" r="4.5" fill="#ff1a3c"/><circle cx="100.5" cy="-58" r="1.8" fill="#ffffff"/>
+        <circle cx="116" cy="0" r="3.5" fill="#ff1a3c"/><circle cx="116" cy="0" r="1.3" fill="#ffffff"/>
+        <circle cx="100.5" cy="58" r="4.5" fill="#ff1a3c"/><circle cx="100.5" cy="58" r="1.8" fill="#ffffff"/>
+        <circle cx="58" cy="100.5" r="3.5" fill="#ff1a3c"/><circle cx="58" cy="100.5" r="1.3" fill="#ffffff"/>
+        <circle cx="0" cy="116" r="4.5" fill="#ff1a3c"/><circle cx="0" cy="116" r="1.8" fill="#ffffff"/>
+        <circle cx="-58" cy="100.5" r="3.5" fill="#ff1a3c"/><circle cx="-58" cy="100.5" r="1.3" fill="#ffffff"/>
+        <circle cx="-100.5" cy="58" r="4.5" fill="#ff1a3c"/><circle cx="-100.5" cy="58" r="1.8" fill="#ffffff"/>
+        <circle cx="-116" cy="0" r="3.5" fill="#ff1a3c"/><circle cx="-116" cy="0" r="1.3" fill="#ffffff"/>
+        <circle cx="-100.5" cy="-58" r="4.5" fill="#ff1a3c"/><circle cx="-100.5" cy="-58" r="1.8" fill="#ffffff"/>
+        <circle cx="-58" cy="-100.5" r="3.5" fill="#ff1a3c"/><circle cx="-58" cy="-100.5" r="1.3" fill="#ffffff"/>
       </g>
     </g>
 
+    <!-- Ring 2: Mid Spiral Array (Counter-Clockwise, 16s) -->
     <g>
       <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="16s" repeatCount="indefinite"/>
-      <circle r="64" stroke="#6b0012" stroke-width="1.2" stroke-dasharray="2 4"/>
+      <circle r="76" stroke="#6b0012" stroke-width="1.2" stroke-dasharray="2 5"/>
+      <rect x="-53.7" y="-53.7" width="107.4" height="107.4" stroke="#2d0008" stroke-width="0.8" fill="none"/>
       <g filter="url(#glow)">
-        <circle cx="0" cy="-64" r="3.8" fill="#ff1a3c"/><circle cx="0" cy="-64" r="1.4" fill="#ffffff"/>
-        <circle cx="45" cy="-45" r="3.8" fill="#ff1a3c"/><circle cx="45" cy="-45" r="1.4" fill="#ffffff"/>
-        <circle cx="64" cy="0" r="3.8" fill="#ff1a3c"/><circle cx="64" cy="0" r="1.4" fill="#ffffff"/>
-        <circle cx="45" cy="45" r="3.8" fill="#ff1a3c"/><circle cx="45" cy="45" r="1.4" fill="#ffffff"/>
-        <circle cx="0" cy="64" r="3.8" fill="#ff1a3c"/><circle cx="0" cy="64" r="1.4" fill="#ffffff"/>
-        <circle cx="-45" cy="45" r="3.8" fill="#ff1a3c"/><circle cx="-45" cy="45" r="1.4" fill="#ffffff"/>
-        <circle cx="-64" cy="0" r="3.8" fill="#ff1a3c"/><circle cx="-64" cy="0" r="1.4" fill="#ffffff"/>
-        <circle cx="-45" cy="-45" r="3.8" fill="#ff1a3c"/><circle cx="-45" cy="-45" r="1.4" fill="#ffffff"/>
+        <circle cx="0" cy="-76" r="4" fill="#ff1a3c"/><circle cx="0" cy="-76" r="1.5" fill="#ffffff"/>
+        <circle cx="53.7" cy="-53.7" r="4" fill="#ff1a3c"/><circle cx="53.7" cy="-53.7" r="1.5" fill="#ffffff"/>
+        <circle cx="76" cy="0" r="4" fill="#ff1a3c"/><circle cx="76" cy="0" r="1.5" fill="#ffffff"/>
+        <circle cx="53.7" cy="53.7" r="4" fill="#ff1a3c"/><circle cx="53.7" cy="53.7" r="1.5" fill="#ffffff"/>
+        <circle cx="0" cy="76" r="4" fill="#ff1a3c"/><circle cx="0" cy="76" r="1.5" fill="#ffffff"/>
+        <circle cx="-53.7" cy="53.7" r="4" fill="#ff1a3c"/><circle cx="-53.7" cy="53.7" r="1.5" fill="#ffffff"/>
+        <circle cx="-76" cy="0" r="4" fill="#ff1a3c"/><circle cx="-76" cy="0" r="1.5" fill="#ffffff"/>
+        <circle cx="-53.7" cy="-53.7" r="4" fill="#ff1a3c"/><circle cx="-53.7" cy="-53.7" r="1.5" fill="#ffffff"/>
       </g>
     </g>
 
-    <circle r="22" stroke="#ff1a3c" stroke-width="1" stroke-opacity="0.5"/>
-    <circle r="4.5" fill="#ff1a3c" filter="url(#glow)"/>
-    <circle r="2" fill="#ffffff"/>
+    <!-- Ring 3: Inner Fast Needle Ring (Clockwise, 8s) -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="8s" repeatCount="indefinite"/>
+      <circle r="40" stroke="#9e001b" stroke-width="1" stroke-dasharray="10 6"/>
+      <polygon points="0,-44 3,-34 -3,-34" fill="#ff1a3c"/>
+      <polygon points="0,44 3,34 -3,34" fill="#ff1a3c"/>
+      <polygon points="-44,0 -34,3 -34,-3" fill="#ff1a3c"/>
+      <polygon points="44,0 34,3 34,-3" fill="#ff1a3c"/>
+    </g>
+
+    <!-- Center Graze Aura & 1px Hitbox Core -->
+    <circle r="20" stroke="#ff1a3c" stroke-width="1" stroke-opacity="0.65">
+      <animate attributeName="r" values="19;22;19" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="5" fill="#ff1a3c" filter="url(#glow)"/>
+    <circle r="2.2" fill="#ffffff"/>
   </g>
 
-  <text x="455" y="195" fill="#180004" font-family="serif" font-weight="bold" font-size="150">零階</text>
+  <!-- HUD Frame Corners & Micro-Ticks -->
+  <path d="M 16 42 L 16 16 L 42 16" stroke="#ff1a3c" stroke-width="2"/>
+  <path d="M 858 16 L 884 16 L 884 42" stroke="#ff1a3c" stroke-width="2"/>
+  <path d="M 16 238 L 16 264 L 42 264" stroke="#ff1a3c" stroke-width="2"/>
+  <path d="M 858 264 L 884 264 L 884 238" stroke="#ff1a3c" stroke-width="2"/>
 
-  <path d="M 16 40 L 16 16 L 40 16" stroke="#ff1a3c" stroke-width="2"/>
-  <path d="M 860 16 L 884 16 L 884 40" stroke="#ff1a3c" stroke-width="2"/>
-  <path d="M 16 240 L 16 264 L 40 264" stroke="#ff1a3c" stroke-width="2"/>
-  <path d="M 860 264 L 884 264 L 884 240" stroke="#ff1a3c" stroke-width="2"/>
-
+  <!-- Top Telemetry Bar -->
   <rect x="40" y="34" width="8" height="8" fill="#ff1a3c">
-    <animate attributeName="opacity" values="1;0;1" dur="1.4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="1;0;1" dur="1.2s" repeatCount="indefinite"/>
   </rect>
   <text x="56" y="42" fill="#8f6b71" font-family="monospace" font-size="12" letter-spacing="2">REC // SECTOR_00 // LIMINAL_COMPLEX</text>
+  <text x="735" y="42" fill="#52363b" font-family="monospace" font-size="10" letter-spacing="1.5">HITBOX: 1PX [OK]</text>
 
-  <text x="40" y="128" fill="#ffffff" font-family="monospace" font-weight="bold" font-size="48" letter-spacing="4">MNNK NEKOSYS</text>
+  <!-- Side Telemetry Scale -->
+  <g fill="#45000c">
+    <rect x="22" y="75" width="4" height="1"/><rect x="22" y="95" width="7" height="1"/>
+    <rect x="22" y="115" width="4" height="1"/><rect x="22" y="135" width="7" height="1"/>
+    <rect x="22" y="155" width="4" height="1"/><rect x="22" y="175" width="7" height="1"/>
+    <rect x="22" y="195" width="4" height="1"/>
+  </g>
+
+  <!-- Main Transparent / Ghostly Title: MNNK NEKOSYS -->
+  <text x="40" y="128" fill="#ff1a3c" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.2" font-family="monospace" font-weight="bold" font-size="48" letter-spacing="4">MNNK NEKOSYS</text>
+
+  <!-- Subtitle & Divider -->
   <text x="42" y="162" fill="#ff1a3c" font-family="monospace" font-weight="bold" font-size="16" letter-spacing="3">SOUND ARCHIVE &amp; DANMAKU DEV</text>
 
   <line x1="40" y1="184" x2="490" y2="184" stroke="#45000c" stroke-width="1"/>
+  <!-- Animated Signal Pulse Bar -->
+  <rect x="40" y="183" width="48" height="2" fill="#ff1a3c">
+    <animate attributeName="x" values="40;442;40" dur="5s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Genre & Project Tags -->
   <text x="40" y="210" fill="#a88288" font-family="monospace" font-size="12" letter-spacing="1.5">TOUHOU-STYLE  ·  BREAKCORE  ·  HYPERPOP</text>
   <text x="40" y="232" fill="#6e4e54" font-family="monospace" font-size="11" letter-spacing="1">PROJECT: FLOOR ZERO // SOUL ROULETTE</text>
 
+  <!-- Audio Equalizer Bars (Bottom Left) -->
+  <g transform="translate(40, 246)" fill="#ff1a3c" opacity="0.7">
+    <rect x="0" y="0" width="3" height="8"><animate attributeName="height" values="3;10;4;9;3" dur="0.9s" repeatCount="indefinite"/></rect>
+    <rect x="6" y="0" width="3" height="6"><animate attributeName="height" values="9;3;8;2;9" dur="1.1s" repeatCount="indefinite"/></rect>
+    <rect x="12" y="0" width="3" height="9"><animate attributeName="height" values="4;10;2;8;4" dur="0.8s" repeatCount="indefinite"/></rect>
+    <rect x="18" y="0" width="3" height="5"><animate attributeName="height" values="8;2;9;4;8" dur="1.2s" repeatCount="indefinite"/></rect>
+    <rect x="24" y="0" width="3" height="7"><animate attributeName="height" values="2;8;5;10;2" dur="1.0s" repeatCount="indefinite"/></rect>
+  </g>
+  <text x="76" y="254" fill="#52363b" font-family="monospace" font-size="10" letter-spacing="1.5">165 BPM // STREAM_READY</text>
+
+  <!-- Sweeping CRT Scan Beam -->
+  <rect x="0" y="-40" width="900" height="40" fill="url(#scanBeam)">
+    <animate attributeName="y" from="-40" to="280" dur="6s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- CRT Scanlines & Outer Border -->
   <rect width="900" height="280" fill="url(#scan)"/>
   <rect x="0.5" y="0.5" width="899" height="279" stroke="#6b0012" stroke-width="1"/>
 </svg>
