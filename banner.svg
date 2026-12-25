@@ -1,9 +1,9 @@
 <svg width="900" height="280" viewBox="0 0 900 280" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <!-- Core crimson glow -->
-    <radialGradient id="coreGlow" cx="680" cy="140" r="230" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ff1a3c" stop-opacity="0.34"/>
-      <stop offset="45%" stop-color="#6b0012" stop-opacity="0.12"/>
+    <radialGradient id="coreGlow" cx="680" cy="140" r="245" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff1a3c" stop-opacity="0.38"/>
+      <stop offset="45%" stop-color="#6b0012" stop-opacity="0.14"/>
       <stop offset="100%" stop-color="#050001" stop-opacity="0"/>
     </radialGradient>
 
@@ -32,7 +32,8 @@
 
     <!-- Laser Beam Gradient -->
     <linearGradient id="laserGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#ff1a3c" stop-opacity="0.55"/>
+      <stop offset="0%" stop-color="#ff1a3c" stop-opacity="0.65"/>
+      <stop offset="40%" stop-color="#ff1a3c" stop-opacity="0.2"/>
       <stop offset="100%" stop-color="#ff1a3c" stop-opacity="0"/>
     </linearGradient>
 
@@ -144,95 +145,174 @@
     <rect x="95" y="210" width="1.5" height="1.5"><animate attributeName="opacity" values="0;0.85;0" dur="2.7s" begin="0.4s" repeatCount="indefinite"/></rect>
   </g>
 
-  <!-- Danmaku Core Assembly (Right Side) -->
+  <!-- UPGRADED Danmaku Spell-Card Assembly (Right Side) -->
   <g transform="translate(680, 140)">
-    <!-- Radar Crosshairs & Ticks -->
-    <line x1="-145" y1="0" x2="145" y2="0" stroke="#260007" stroke-width="1" stroke-dasharray="2 6"/>
-    <line x1="0" y1="-145" x2="0" y2="145" stroke="#260007" stroke-width="1" stroke-dasharray="2 6"/>
+    <!-- Long Radar Crosshairs & Diagonal Axes -->
+    <line x1="-175" y1="0" x2="175" y2="0" stroke="#2b0008" stroke-width="1" stroke-dasharray="2 6"/>
+    <line x1="0" y1="-140" x2="0" y2="140" stroke="#2b0008" stroke-width="1" stroke-dasharray="2 6"/>
+    <line x1="-120" y1="-120" x2="120" y2="120" stroke="#1b0005" stroke-width="0.8" stroke-dasharray="3 9"/>
+    <line x1="120" y1="-120" x2="-120" y2="120" stroke="#1b0005" stroke-width="0.8" stroke-dasharray="3 9"/>
 
-    <!-- Rotating Laser Beams -->
-    <g opacity="0.55">
-      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="22s" repeatCount="indefinite"/>
-      <polygon points="0,0 150,-6 150,6" fill="url(#laserGrad)"/>
-      <polygon points="0,0 -150,-6 -150,6" fill="url(#laserGrad)"/>
-      <polygon points="0,0 -6,150 6,150" fill="url(#laserGrad)"/>
-      <polygon points="0,0 -6,-150 6,-150" fill="url(#laserGrad)"/>
-    </g>
-
-    <!-- Expanding Graze Pulse Waves -->
-    <circle r="20" stroke="#ff1a3c" stroke-width="1.2" fill="none">
-      <animate attributeName="r" from="18" to="135" dur="3s" repeatCount="indefinite"/>
-      <animate attributeName="stroke-opacity" values="0.8;0" dur="3s" repeatCount="indefinite"/>
-    </circle>
-    <circle r="20" stroke="#ff1a3c" stroke-width="0.8" fill="none">
-      <animate attributeName="r" from="18" to="135" dur="3s" begin="1.5s" repeatCount="indefinite"/>
-      <animate attributeName="stroke-opacity" values="0.65;0" dur="3s" begin="1.5s" repeatCount="indefinite"/>
-    </circle>
-
-    <!-- Ring 1: Outer Spell Circle + 12 Bullets -->
+    <!-- 6-Way Rotating Laser Fan with Core Beams -->
     <g>
-      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="30s" repeatCount="indefinite"/>
-      <circle r="118" stroke="#45000c" stroke-width="1" stroke-dasharray="8 4 2 4"/>
-      <polygon points="0,-110 95.2,55 -95.2,55" stroke="#360009" stroke-width="1" fill="none"/>
-      <polygon points="0,110 95.2,-55 -95.2,-55" stroke="#360009" stroke-width="1" fill="none"/>
-      <g filter="url(#glow)">
-        <circle cx="0" cy="-118" r="4.5" fill="#ff1a3c"/><circle cx="0" cy="-118" r="1.8" fill="#ffffff"/>
-        <circle cx="59" cy="-102.2" r="3.5" fill="#ff1a3c"/><circle cx="59" cy="-102.2" r="1.3" fill="#ffffff"/>
-        <circle cx="102.2" cy="-59" r="4.5" fill="#ff1a3c"/><circle cx="102.2" cy="-59" r="1.8" fill="#ffffff"/>
-        <circle cx="118" cy="0" r="3.5" fill="#ff1a3c"/><circle cx="118" cy="0" r="1.3" fill="#ffffff"/>
-        <circle cx="102.2" cy="59" r="4.5" fill="#ff1a3c"/><circle cx="102.2" cy="59" r="1.8" fill="#ffffff"/>
-        <circle cx="59" cy="102.2" r="3.5" fill="#ff1a3c"/><circle cx="59" cy="102.2" r="1.3" fill="#ffffff"/>
-        <circle cx="0" cy="118" r="4.5" fill="#ff1a3c"/><circle cx="0" cy="118" r="1.8" fill="#ffffff"/>
-        <circle cx="-59" cy="102.2" r="3.5" fill="#ff1a3c"/><circle cx="-59" cy="102.2" r="1.3" fill="#ffffff"/>
-        <circle cx="-102.2" cy="59" r="4.5" fill="#ff1a3c"/><circle cx="-102.2" cy="59" r="1.8" fill="#ffffff"/>
-        <circle cx="-118" cy="0" r="3.5" fill="#ff1a3c"/><circle cx="-118" cy="0" r="1.3" fill="#ffffff"/>
-        <circle cx="-102.2" cy="-59" r="4.5" fill="#ff1a3c"/><circle cx="-102.2" cy="-59" r="1.8" fill="#ffffff"/>
-        <circle cx="-59" cy="-102.2" r="3.5" fill="#ff1a3c"/><circle cx="-59" cy="-102.2" r="1.3" fill="#ffffff"/>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="24s" repeatCount="indefinite"/>
+      <polygon points="0,0 175,-7 175,7" fill="url(#laserGrad)"/>
+      <line x1="0" y1="0" x2="165" y2="0" stroke="#ff1a3c" stroke-width="0.8" stroke-opacity="0.5"/>
+      <g transform="rotate(60)">
+        <polygon points="0,0 175,-7 175,7" fill="url(#laserGrad)"/>
+        <line x1="0" y1="0" x2="165" y2="0" stroke="#ff1a3c" stroke-width="0.8" stroke-opacity="0.5"/>
+      </g>
+      <g transform="rotate(120)">
+        <polygon points="0,0 175,-7 175,7" fill="url(#laserGrad)"/>
+        <line x1="0" y1="0" x2="165" y2="0" stroke="#ff1a3c" stroke-width="0.8" stroke-opacity="0.5"/>
+      </g>
+      <g transform="rotate(180)">
+        <polygon points="0,0 175,-7 175,7" fill="url(#laserGrad)"/>
+        <line x1="0" y1="0" x2="165" y2="0" stroke="#ff1a3c" stroke-width="0.8" stroke-opacity="0.5"/>
+      </g>
+      <g transform="rotate(240)">
+        <polygon points="0,0 175,-7 175,7" fill="url(#laserGrad)"/>
+        <line x1="0" y1="0" x2="165" y2="0" stroke="#ff1a3c" stroke-width="0.8" stroke-opacity="0.5"/>
+      </g>
+      <g transform="rotate(300)">
+        <polygon points="0,0 175,-7 175,7" fill="url(#laserGrad)"/>
+        <line x1="0" y1="0" x2="165" y2="0" stroke="#ff1a3c" stroke-width="0.8" stroke-opacity="0.5"/>
       </g>
     </g>
 
-    <!-- Ring 2: Mid Spiral Array + Diamond Kunai -->
-    <g>
-      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="16s" repeatCount="indefinite"/>
-      <circle r="76" stroke="#6b0012" stroke-width="1.2" stroke-dasharray="2 5"/>
-      <rect x="-53.7" y="-53.7" width="107.4" height="107.4" stroke="#2d0008" stroke-width="0.8" fill="none"/>
-      <g filter="url(#glow)">
-        <circle cx="0" cy="-76" r="4" fill="#ff1a3c"/><circle cx="0" cy="-76" r="1.5" fill="#ffffff"/>
-        <circle cx="53.7" cy="-53.7" r="4" fill="#ff1a3c"/><circle cx="53.7" cy="-53.7" r="1.5" fill="#ffffff"/>
-        <circle cx="76" cy="0" r="4" fill="#ff1a3c"/><circle cx="76" cy="0" r="1.5" fill="#ffffff"/>
-        <circle cx="53.7" cy="53.7" r="4" fill="#ff1a3c"/><circle cx="53.7" cy="53.7" r="1.5" fill="#ffffff"/>
-        <circle cx="0" cy="76" r="4" fill="#ff1a3c"/><circle cx="0" cy="76" r="1.5" fill="#ffffff"/>
-        <circle cx="-53.7" cy="53.7" r="4" fill="#ff1a3c"/><circle cx="-53.7" cy="53.7" r="1.5" fill="#ffffff"/>
-        <circle cx="-76" cy="0" r="4" fill="#ff1a3c"/><circle cx="-76" cy="0" r="1.5" fill="#ffffff"/>
-        <circle cx="-53.7" cy="-53.7" r="4" fill="#ff1a3c"/><circle cx="-53.7" cy="-53.7" r="1.5" fill="#ffffff"/>
+    <!-- Expanding Graze Shockwaves -->
+    <circle r="18" stroke="#ff1a3c" stroke-width="1.4" fill="none">
+      <animate attributeName="r" from="16" to="160" dur="3.4s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.85;0" dur="3.4s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="18" stroke="#ff1a3c" stroke-width="0.9" fill="none">
+      <animate attributeName="r" from="16" to="160" dur="3.4s" begin="1.7s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.7;0" dur="3.4s" begin="1.7s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Outbound Expanding Bullet Burst (8-way projectiles shooting outward) -->
+    <g filter="url(#glow)">
+      <g>
+        <circle cx="0" cy="-20" r="3" fill="#ff1a3c"><animate attributeName="cy" from="-16" to="-165" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;0.8;1" dur="2.6s" repeatCount="indefinite"/></circle>
+        <circle cx="0" cy="-20" r="1.2" fill="#ffffff"><animate attributeName="cy" from="-16" to="-165" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;0.8;1" dur="2.6s" repeatCount="indefinite"/></circle>
+      </g>
+      <g transform="rotate(45)">
+        <circle cx="0" cy="-20" r="3" fill="#ff1a3c"><animate attributeName="cy" from="-16" to="-165" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;0.8;1" dur="2.6s" repeatCount="indefinite"/></circle>
+        <circle cx="0" cy="-20" r="1.2" fill="#ffffff"><animate attributeName="cy" from="-16" to="-165" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;0.8;1" dur="2.6s" repeatCount="indefinite"/></circle>
+      </g>
+      <g transform="rotate(90)">
+        <circle cx="0" cy="-20" r="3" fill="#ff1a3c"><animate attributeName="cy" from="-16" to="-165" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;0.8;1" dur="2.6s" repeatCount="indefinite"/></circle>
+        <circle cx="0" cy="-20" r="1.2" fill="#ffffff"><animate attributeName="cy" from="-16" to="-165" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;0.8;1" dur="2.6s" repeatCount="indefinite"/></circle>
+      </g>
+      <g transform="rotate(135)">
+        <circle cx="0" cy="-20" r="3" fill="#ff1a3c"><animate attributeName="cy" from="-16" to="-165" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;0.8;1" dur="2.6s" repeatCount="indefinite"/></circle>
+        <circle cx="0" cy="-20" r="1.2" fill="#ffffff"><animate attributeName="cy" from="-16" to="-165" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;0.8;1" dur="2.6s" repeatCount="indefinite"/></circle>
+      </g>
+      <g transform="rotate(180)">
+        <circle cx="0" cy="-20" r="3" fill="#ff1a3c"><animate attributeName="cy" from="-16" to="-165" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;0.8;1" dur="2.6s" repeatCount="indefinite"/></circle>
+        <circle cx="0" cy="-20" r="1.2" fill="#ffffff"><animate attributeName="cy" from="-16" to="-165" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;0.8;1" dur="2.6s" repeatCount="indefinite"/></circle>
+      </g>
+      <g transform="rotate(225)">
+        <circle cx="0" cy="-20" r="3" fill="#ff1a3c"><animate attributeName="cy" from="-16" to="-165" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;0.8;1" dur="2.6s" repeatCount="indefinite"/></circle>
+        <circle cx="0" cy="-20" r="1.2" fill="#ffffff"><animate attributeName="cy" from="-16" to="-165" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;0.8;1" dur="2.6s" repeatCount="indefinite"/></circle>
+      </g>
+      <g transform="rotate(270)">
+        <circle cx="0" cy="-20" r="3" fill="#ff1a3c"><animate attributeName="cy" from="-16" to="-165" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;0.8;1" dur="2.6s" repeatCount="indefinite"/></circle>
+        <circle cx="0" cy="-20" r="1.2" fill="#ffffff"><animate attributeName="cy" from="-16" to="-165" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;0.8;1" dur="2.6s" repeatCount="indefinite"/></circle>
+      </g>
+      <g transform="rotate(315)">
+        <circle cx="0" cy="-20" r="3" fill="#ff1a3c"><animate attributeName="cy" from="-16" to="-165" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;0.8;1" dur="2.6s" repeatCount="indefinite"/></circle>
+        <circle cx="0" cy="-20" r="1.2" fill="#ffffff"><animate attributeName="cy" from="-16" to="-165" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;0.8;1" dur="2.6s" repeatCount="indefinite"/></circle>
       </g>
     </g>
 
-    <!-- Ring 3: Inner Fast Needle Ring -->
+    <!-- Ring 0: Outer Barrier Orbit (Counter-Clockwise, 42s) -->
     <g>
-      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="7s" repeatCount="indefinite"/>
-      <circle r="40" stroke="#9e001b" stroke-width="1" stroke-dasharray="10 6"/>
-      <polygon points="0,-46 3.5,-34 -3.5,-34" fill="#ff1a3c"/>
-      <polygon points="0,46 3.5,34 -3.5,34" fill="#ff1a3c"/>
-      <polygon points="-46,0 -34,3.5 -34,-3.5" fill="#ff1a3c"/>
-      <polygon points="46,0 34,3.5 34,-3.5" fill="#ff1a3c"/>
+      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="42s" repeatCount="indefinite"/>
+      <circle r="152" stroke="#360009" stroke-width="1" stroke-dasharray="14 6 2 6"/>
+      <circle r="146" stroke="#240007" stroke-width="0.7" stroke-dasharray="2 10"/>
+      <!-- 8 Outer Diamond Kunai -->
+      <g fill="#ff1a3c" filter="url(#glow)">
+        <polygon points="0,-158 3,-146 -3,-146"/>
+        <polygon points="0,158 3,146 -3,146"/>
+        <polygon points="-158,0 -146,3 -146,-3"/>
+        <polygon points="158,0 146,3 146,-3"/>
+        <polygon points="111.7,-111.7 105.3,-101.1 101.1,-105.3"/>
+        <polygon points="-111.7,111.7 -105.3,101.1 -101.1,105.3"/>
+        <polygon points="111.7,111.7 101.1,105.3 105.3,101.1"/>
+        <polygon points="-111.7,-111.7 -101.1,-105.3 -105.3,-101.1"/>
+      </g>
+    </g>
+
+    <!-- Ring 1: Main Spell Circle + Hexagram + 12 Bullets (Clockwise, 28s) -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="28s" repeatCount="indefinite"/>
+      <circle r="118" stroke="#520411" stroke-width="1.1" stroke-dasharray="8 4 2 4"/>
+      <polygon points="0,-110 95.2,55 -95.2,55" stroke="#45000c" stroke-width="1" fill="none"/>
+      <polygon points="0,110 95.2,-55 -95.2,-55" stroke="#45000c" stroke-width="1" fill="none"/>
+      <g filter="url(#glow)">
+        <circle cx="0" cy="-118" r="4.8" fill="#ff1a3c"/><circle cx="0" cy="-118" r="1.9" fill="#ffffff"/>
+        <circle cx="59" cy="-102.2" r="3.6" fill="#ff1a3c"/><circle cx="59" cy="-102.2" r="1.4" fill="#ffffff"/>
+        <circle cx="102.2" cy="-59" r="4.8" fill="#ff1a3c"/><circle cx="102.2" cy="-59" r="1.9" fill="#ffffff"/>
+        <circle cx="118" cy="0" r="3.6" fill="#ff1a3c"/><circle cx="118" cy="0" r="1.4" fill="#ffffff"/>
+        <circle cx="102.2" cy="59" r="4.8" fill="#ff1a3c"/><circle cx="102.2" cy="59" r="1.9" fill="#ffffff"/>
+        <circle cx="59" cy="102.2" r="3.6" fill="#ff1a3c"/><circle cx="59" cy="102.2" r="1.4" fill="#ffffff"/>
+        <circle cx="0" cy="118" r="4.8" fill="#ff1a3c"/><circle cx="0" cy="118" r="1.9" fill="#ffffff"/>
+        <circle cx="-59" cy="102.2" r="3.6" fill="#ff1a3c"/><circle cx="-59" cy="102.2" r="1.4" fill="#ffffff"/>
+        <circle cx="-102.2" cy="59" r="4.8" fill="#ff1a3c"/><circle cx="-102.2" cy="59" r="1.9" fill="#ffffff"/>
+        <circle cx="-118" cy="0" r="3.6" fill="#ff1a3c"/><circle cx="-118" cy="0" r="1.4" fill="#ffffff"/>
+        <circle cx="-102.2" cy="-59" r="4.8" fill="#ff1a3c"/><circle cx="-102.2" cy="-59" r="1.9" fill="#ffffff"/>
+        <circle cx="-59" cy="-102.2" r="3.6" fill="#ff1a3c"/><circle cx="-59" cy="-102.2" r="1.4" fill="#ffffff"/>
+      </g>
+    </g>
+
+    <!-- Ring 2: Mid Spiral Array + Dual Squares (Counter-Clockwise, 15s) -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="15s" repeatCount="indefinite"/>
+      <circle r="76" stroke="#7a0016" stroke-width="1.2" stroke-dasharray="2 5"/>
+      <rect x="-53.7" y="-53.7" width="107.4" height="107.4" stroke="#360009" stroke-width="0.9" fill="none"/>
+      <rect x="-53.7" y="-53.7" width="107.4" height="107.4" stroke="#290008" stroke-width="0.8" fill="none" transform="rotate(45)"/>
+      <g filter="url(#glow)">
+        <circle cx="0" cy="-76" r="4.2" fill="#ff1a3c"/><circle cx="0" cy="-76" r="1.6" fill="#ffffff"/>
+        <circle cx="53.7" cy="-53.7" r="4.2" fill="#ff1a3c"/><circle cx="53.7" cy="-53.7" r="1.6" fill="#ffffff"/>
+        <circle cx="76" cy="0" r="4.2" fill="#ff1a3c"/><circle cx="76" cy="0" r="1.6" fill="#ffffff"/>
+        <circle cx="53.7" cy="53.7" r="4.2" fill="#ff1a3c"/><circle cx="53.7" cy="53.7" r="1.6" fill="#ffffff"/>
+        <circle cx="0" cy="76" r="4.2" fill="#ff1a3c"/><circle cx="0" cy="76" r="1.6" fill="#ffffff"/>
+        <circle cx="-53.7" cy="53.7" r="4.2" fill="#ff1a3c"/><circle cx="-53.7" cy="53.7" r="1.6" fill="#ffffff"/>
+        <circle cx="-76" cy="0" r="4.2" fill="#ff1a3c"/><circle cx="-76" cy="0" r="1.6" fill="#ffffff"/>
+        <circle cx="-53.7" cy="-53.7" r="4.2" fill="#ff1a3c"/><circle cx="-53.7" cy="-53.7" r="1.6" fill="#ffffff"/>
+      </g>
+    </g>
+
+    <!-- Ring 3: Inner Fast Blade Ring (Clockwise, 6.5s) -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="6.5s" repeatCount="indefinite"/>
+      <circle r="42" stroke="#b3001e" stroke-width="1.1" stroke-dasharray="10 6"/>
+      <polygon points="0,-49 4,-35 -4,-35" fill="#ff1a3c"/>
+      <polygon points="0,49 4,35 -4,35" fill="#ff1a3c"/>
+      <polygon points="-49,0 -35,4 -35,-4" fill="#ff1a3c"/>
+      <polygon points="49,0 35,4 35,-4" fill="#ff1a3c"/>
+      <polygon points="34.6,-34.6 27.5,-22 22,-27.5" fill="#ff1a3c"/>
+      <polygon points="-34.6,34.6 -27.5,22 -22,27.5" fill="#ff1a3c"/>
+      <polygon points="34.6,34.6 22,27.5 27.5,22" fill="#ff1a3c"/>
+      <polygon points="-34.6,-34.6 -22,-27.5 -27.5,-22" fill="#ff1a3c"/>
     </g>
 
     <!-- Target Lock Brackets around Core -->
-    <g stroke="#ff1a3c" stroke-width="1.2" opacity="0.8">
-      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="12s" repeatCount="indefinite"/>
-      <path d="M -26 -16 L -26 -26 L -16 -26"/>
-      <path d="M 16 -26 L 26 -26 L 26 -16"/>
-      <path d="M 26 16 L 26 26 L 16 26"/>
-      <path d="M -16 26 L -26 26 L -26 16"/>
+    <g stroke="#ff1a3c" stroke-width="1.3" opacity="0.85">
+      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="10s" repeatCount="indefinite"/>
+      <path d="M -27 -16 L -27 -27 L -16 -27"/>
+      <path d="M 16 -27 L 27 -27 L 27 -16"/>
+      <path d="M 27 16 L 27 27 L 16 27"/>
+      <path d="M -16 27 L -27 27 L -27 16"/>
     </g>
 
     <!-- Center Graze Aura & 1px Hitbox Core -->
-    <circle r="19" stroke="#ff1a3c" stroke-width="1" stroke-opacity="0.7">
-      <animate attributeName="r" values="18;21;18" dur="1.6s" repeatCount="indefinite"/>
+    <circle r="19" stroke="#ff1a3c" stroke-width="1.1" stroke-opacity="0.75">
+      <animate attributeName="r" values="17.5;21.5;17.5" dur="1.5s" repeatCount="indefinite"/>
     </circle>
-    <circle r="5" fill="#ff1a3c" filter="url(#glow)"/>
-    <circle r="2.2" fill="#ffffff"/>
+    <circle r="5.5" fill="#ff1a3c" filter="url(#glow)"/>
+    <circle r="2.4" fill="#ffffff"/>
   </g>
 
   <!-- HUD Frame Corners & Micro-Ticks -->
@@ -240,11 +320,6 @@
   <path d="M 858 16 L 884 16 L 884 42" stroke="#ff1a3c" stroke-width="2"/>
   <path d="M 16 238 L 16 264 L 42 264" stroke="#ff1a3c" stroke-width="2"/>
   <path d="M 858 264 L 884 264 L 884 238" stroke="#ff1a3c" stroke-width="2"/>
-
-  <!-- Blinking Sensor Diode -->
-  <rect x="34" y="32" width="7" height="7" fill="#ff1a3c" filter="url(#glow)">
-    <animate attributeName="opacity" values="1;0;1" dur="1.2s" repeatCount="indefinite"/>
-  </rect>
 
   <!-- Left Micro Telemetry Scale -->
   <g fill="#520411">
@@ -261,21 +336,6 @@
     </g>
     <!-- Crisp Top Glass Edge Reflection -->
     <text x="51" y="167" fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="0.7" font-family="monospace" font-weight="bold" font-size="86" letter-spacing="8">NEKOSYS</text>
-  </g>
-
-  <!-- Animated Waveform / Equalizer Line (Bottom Left) -->
-  <g transform="translate(52, 232)" fill="#ff1a3c" opacity="0.65">
-    <rect x="0" y="0" width="2" height="6"><animate attributeName="height" values="2;10;3;8;2" dur="0.8s" repeatCount="indefinite"/></rect>
-    <rect x="5" y="0" width="2" height="8"><animate attributeName="height" values="9;2;7;3;9" dur="1.1s" repeatCount="indefinite"/></rect>
-    <rect x="10" y="0" width="2" height="4"><animate attributeName="height" values="3;11;2;9;3" dur="0.7s" repeatCount="indefinite"/></rect>
-    <rect x="15" y="0" width="2" height="9"><animate attributeName="height" values="8;3;10;2;8" dur="1.2s" repeatCount="indefinite"/></rect>
-    <rect x="20" y="0" width="2" height="5"><animate attributeName="height" values="2;9;4;11;2" dur="0.9s" repeatCount="indefinite"/></rect>
-    <rect x="25" y="0" width="2" height="7"><animate attributeName="height" values="10;3;8;2;10" dur="1.0s" repeatCount="indefinite"/></rect>
-    <rect x="30" y="0" width="2" height="3"><animate attributeName="height" values="4;8;2;7;4" dur="0.85s" repeatCount="indefinite"/></rect>
-    <line x1="38" y1="4" x2="210" y2="4" stroke="#360009" stroke-width="1"/>
-    <rect x="38" y="3.5" width="24" height="1.5" fill="#ff1a3c">
-      <animate attributeName="x" values="38;186;38" dur="4s" repeatCount="indefinite"/>
-    </rect>
   </g>
 
   <!-- Sweeping CRT Scan Beam -->
