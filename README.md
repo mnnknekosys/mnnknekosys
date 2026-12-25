@@ -14,12 +14,32 @@
 
 <br/>
 
-```text
-┌─[ SECTOR_00 // ACTIVE_FILE ]─────────────────────────────────────────────────────────┐
-│                                                                                      │
-│  PROJECT  ::  FLOOR ZERO: SOUL ROULETTE                                              │
-│  GENRE    ::  Liminal Bullet-Hell / Roguelike                                        │
-│  AUDIO    ::  Touhou-style / Breakcore / Hyperpop (Original OST)                     │
-│  DEVLOG   ::  https://github.io                                          │
-│                                                                                      │
-└──────────────────────────────────────────────────────────────────────────────────────┘
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <b><code>:: ACTIVE_PROJECT // 零階</code></b><br/><br/>
+      <b>FLOOR ZERO: SOUL ROULETTE</b><br/>
+      <sub>Лиминальный данмаку-рогалик в бесконечном бетонном комплексе.</sub><br/><br/>
+      • <b>Жанр:</b> Bullet Hell / Roguelike<br/>
+      • <b>Движок:</b> Godot 4 (GDScript)<br/>
+      • <b>Девлог и лор:</b> <a href="https://github.io">mnnknekosys.github.io</a>
+    </td>
+    <td width="50%" valign="top">
+      <b><code>:: SOUND_ARCHIVE // AMCYR</code></b><br/><br/>
+      <b>Original Music &amp; Game OST</b><br/>
+      <sub>Электроника, скоростные ритмы и саундтреки к инди-проектам.</sub><br/><br/>
+      • <b>Жанры:</b> Touhou-style, Breakcore, Hyperpop<br/>
+      • <b>Релизы:</b> Echoes of Gensō, NoNamelessMore<br/>
+      • <b>Слушать:</b> <a href="https://soundcloud.com">soundcloud.com</a>
+    </td>
+  </tr>
+</table>
+
+<div align="center">
+
+<br/>
+
+<img src="https://vercel.app" height="160" alt="Stats" />
+<img src="https://demolab.com" height="160" alt="Streak" />
+
+</div>
