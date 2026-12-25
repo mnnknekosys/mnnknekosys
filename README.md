@@ -19,18 +19,18 @@
     <td width="50%" valign="top">
       <b><code>:: ACTIVE_PROJECT // 零階</code></b><br/><br/>
       <b>FLOOR ZERO: SOUL ROULETTE</b><br/>
-      <sub>Лиминальный данмаку-рогалик в бесконечном бетонном комплексе.</sub><br/><br/>
-      • <b>Жанр:</b> Bullet Hell / Roguelike<br/>
-      • <b>Движок:</b> Godot 4 (GDScript)<br/>
-      • <b>Девлог и лор:</b> <a href="https://github.io">mnnknekosys.github.io</a>
+      <sub>A liminal bullet-hell roguelike set inside an endless concrete complex.</sub><br/><br/>
+      • <b>Genre:</b> Bullet Hell / Roguelike<br/>
+      • <b>Engine:</b> Godot 4 (GDScript)<br/>
+      • <b>Devlog &amp; Lore:</b> <a href="https://github.io">mnnknekosys.github.io</a>
     </td>
     <td width="50%" valign="top">
       <b><code>:: SOUND_ARCHIVE // AMCYR</code></b><br/><br/>
       <b>Original Music &amp; Game OST</b><br/>
-      <sub>Электроника, скоростные ритмы и саундтреки к инди-проектам.</sub><br/><br/>
-      • <b>Жанры:</b> Touhou-style, Breakcore, Hyperpop<br/>
-      • <b>Релизы:</b> Echoes of Gensō, NoNamelessMore<br/>
-      • <b>Слушать:</b> <a href="https://soundcloud.com">soundcloud.com</a>
+      <sub>High-tempo electronic tracks and original indie game soundtracks.</sub><br/><br/>
+      • <b>Genres:</b> Touhou-style, Breakcore, Hyperpop<br/>
+      • <b>Releases:</b> Echoes of Gensō, NoNamelessMore<br/>
+      • <b>Listen:</b> <a href="https://soundcloud.com">soundcloud.com</a>
     </td>
   </tr>
 </table>
