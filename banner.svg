@@ -1,17 +1,17 @@
 <svg width="900" height="280" viewBox="0 0 900 280" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <radialGradient id="coreGlow" cx="685" cy="130" r="185" gradientUnits="userSpaceOnUse">
+    <radialGradient id="coreGlow" cx="680" cy="130" r="190" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#ff1a3c" stop-opacity="0.22"/>
-      <stop offset="65%" stop-color="#45000c" stop-opacity="0.06"/>
+      <stop offset="60%" stop-color="#45000c" stop-opacity="0.08"/>
       <stop offset="100%" stop-color="#050001" stop-opacity="0"/>
     </radialGradient>
 
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#180004" stroke-width="1"/>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1f0006" stroke-width="1"/>
     </pattern>
 
     <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="2" fill="#000000" fill-opacity="0.35"/>
+      <rect width="4" height="2" fill="#000000" fill-opacity="0.4"/>
     </pattern>
 
     <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
@@ -23,29 +23,23 @@
     </filter>
   </defs>
 
-  <!-- Base & Grid -->
   <rect width="900" height="260" fill="#050001"/>
   <rect width="900" height="260" fill="url(#grid)"/>
   <rect width="900" height="260" fill="url(#coreGlow)"/>
 
-  <!-- Minimalist Left Hairline Accent -->
-  <line x1="28" y1="24" x2="28" y2="236" stroke="#ff1a3c" stroke-width="2"/>
-  <line x1="34" y1="24" x2="34" y2="236" stroke="#38000a" stroke-width="1"/>
+  <!-- Liminal Corridor Perspective Lines -->
+  <g stroke="#290008" stroke-width="1">
+    <line x1="0" y1="0" x2="260" y2="85"/>
+    <line x1="0" y1="260" x2="260" y2="175"/>
+    <rect x="260" y="85" width="140" height="90" fill="none"/>
+    <rect x="295" y="108" width="70" height="44" fill="none" stroke="#1a0005"/>
+  </g>
 
-  <!-- Main Kanji + Title Block (Doujin / Zine Typography) -->
-  <text x="54" y="102" fill="#ff1a3c" font-family="serif" font-weight="bold" font-size="68" letter-spacing="4">零階</text>
-  <text x="212" y="66" fill="#6e4e54" font-family="monospace" font-size="11" letter-spacing="3">FLOOR ZERO // 00</text>
-  <text x="212" y="96" fill="#a88288" font-family="serif" font-size="15" letter-spacing="4">無名階層・弾幕開発</text>
-
-  <line x1="54" y1="122" x2="480" y2="122" stroke="#45000c" stroke-width="1"/>
-
-  <text x="54" y="176" fill="#ffffff" font-family="monospace" font-weight="bold" font-size="44" letter-spacing="5">MNNK NEKOSYS</text>
-
-  <text x="56" y="212" fill="#8f6b71" font-family="monospace" font-size="12" letter-spacing="3">TOUHOU-STYLE  /  BREAKCORE  /  HYPERPOP</text>
-  <text x="56" y="232" fill="#52363b" font-family="monospace" font-size="11" letter-spacing="2">mnnknekosys.github.io</text>
+  <!-- Large Semi-Transparent NEKOSYS Watermark -->
+  <text x="42" y="172" fill="#ff1a3c" fill-opacity="0.14" stroke="#ff1a3c" stroke-opacity="0.28" stroke-width="1" font-family="monospace" font-weight="bold" font-size="112" letter-spacing="8">NEKOSYS</text>
 
   <!-- Animated Danmaku Pattern (Right Side) -->
-  <g transform="translate(685, 130)">
+  <g transform="translate(680, 130)">
     <g>
       <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="28s" repeatCount="indefinite"/>
       <circle r="106" stroke="#45000c" stroke-width="1" stroke-dasharray="6 6"/>
@@ -81,7 +75,6 @@
     <circle r="2" fill="#ffffff"/>
   </g>
 
-  <!-- Scanlines & Border -->
   <rect width="900" height="260" fill="url(#scan)"/>
   <rect x="0.5" y="0.5" width="899" height="259" stroke="#6b0012" stroke-width="1"/>
 </svg>
