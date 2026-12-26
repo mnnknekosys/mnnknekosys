@@ -1,0 +1,7 @@
+<svg width="168" height="36" viewBox="0 0 168 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0.5" y="0.5" width="167" height="35" fill="#0a0103" stroke="#520411" stroke-width="1"/>
+  <rect x="4" y="4" width="3" height="28" fill="#8f0019"/>
+  <path d="M 160 4 L 164 4 L 164 8" stroke="#ff1a3c" stroke-width="1"/>
+  <path d="M 164 28 L 164 32 L 160 32" stroke="#ff1a3c" stroke-width="1"/>
+  <text x="86" y="22" fill="#d8ccd0" font-family="monospace" font-weight="bold" font-size="12" letter-spacing="1.5" text-anchor="middle">SOUNDCLOUD</text>
+</svg>

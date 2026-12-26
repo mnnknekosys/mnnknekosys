@@ -4,10 +4,10 @@
 
 <br/><br/>
 
-<a href="https://github.io"><img src="./btn_site.svg" alt="SITE" /></a>
+<a href="https://mnnknekosys.github.io"><img src="./btn_site.svg" alt="SITE" /></a>
 <a href="https://soundcloud.com"><img src="./btn_sc.svg" alt="SOUNDCLOUD" /></a>
 <a href="https://youtube.com"><img src="./btn_yt.svg" alt="YOUTUBE" /></a>
-<a href="https://t.me"><img src="./btn_tg.svg" alt="TELEGRAM" /></a>
+<a href="https://t.me/mnnknekosysmemo"><img src="./btn_tg.svg" alt="TELEGRAM" /></a>
 <a href="https://x.com"><img src="./btn_x.svg" alt="X" /></a>
 
 </div>
@@ -22,7 +22,7 @@
       <sub>A liminal bullet-hell roguelike set inside an endless concrete complex.</sub><br/><br/>
       • <b>Genre:</b> Bullet Hell / Roguelike<br/>
       • <b>Engine:</b> Godot 4 (GDScript)<br/>
-      • <b>Devlog &amp; Lore:</b> <a href="https://github.io">mnnknekosys.github.io</a>
+      • <b>Devlog &amp; Lore:</b> <a href="https://mnnknekosys.github.io">mnnknekosys.github.io</a>
     </td>
     <td width="50%" valign="top">
       <b><code>:: SOUND_ARCHIVE // MNNK</code></b><br/><br/>
