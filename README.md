@@ -1,15 +1,18 @@
 <div align="center">
-
-<img src="./banner.svg" alt="NEKOSYS" width="100%" />
-
-<br/><br/>
-
-<a href="https://mnnknekosys.github.io"><img src="./btn_site.svg" alt="SITE" /></a>
-<a href="https://soundcloud.com"><img src="./btn_sc.svg" alt="SOUNDCLOUD" /></a>
-<a href="https://youtube.com"><img src="./btn_yt.svg" alt="YOUTUBE" /></a>
-<a href="https://t.me/mnnknekosysmemo"><img src="./btn_tg.svg" alt="TELEGRAM" /></a>
-<a href="https://x.com"><img src="./btn_x.svg" alt="X" /></a>
-
+<table border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse; border:none;">
+  <tr>
+    <td colspan="5" style="padding:0; border:none;">
+      <img src="./banner.svg" alt="NEKOSYS" width="900" style="display:block;" />
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:0; border:none;"><a href="https://mnnknekosys.github.io"><img src="./dock_1.svg" alt="SITE" width="180" style="display:block;" /></a></td>
+    <td style="padding:0; border:none;"><a href="https://soundcloud.com"><img src="./dock_2.svg" alt="SOUNDCLOUD" width="180" style="display:block;" /></a></td>
+    <td style="padding:0; border:none;"><a href="https://youtube.com"><img src="./dock_3.svg" alt="YOUTUBE" width="180" style="display:block;" /></a></td>
+    <td style="padding:0; border:none;"><a href="https://t.me/mnnknekosysmemo"><img src="./dock_4.svg" alt="TELEGRAM" width="180" style="display:block;" /></a></td>
+    <td style="padding:0; border:none;"><a href="https://x.com"><img src="./dock_5.svg" alt="X" width="180" style="display:block;" /></a></td>
+  </tr>
+</table>
 </div>
 
 <br/>
