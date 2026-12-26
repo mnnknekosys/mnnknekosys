@@ -1,18 +1,11 @@
 <div align="center">
-<table border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse; border:none;">
-  <tr>
-    <td colspan="5" style="padding:0; border:none;">
-      <img src="./banner.svg" alt="NEKOSYS" width="900" style="display:block;" />
-    </td>
-  </tr>
-  <tr>
-    <td style="padding:0; border:none;"><a href="https://mnnknekosys.github.io"><img src="./dock_1.svg" alt="SITE" width="180" style="display:block;" /></a></td>
-    <td style="padding:0; border:none;"><a href="https://soundcloud.com"><img src="./dock_2.svg" alt="SOUNDCLOUD" width="180" style="display:block;" /></a></td>
-    <td style="padding:0; border:none;"><a href="https://youtube.com"><img src="./dock_3.svg" alt="YOUTUBE" width="180" style="display:block;" /></a></td>
-    <td style="padding:0; border:none;"><a href="https://t.me/mnnknekosysmemo"><img src="./dock_4.svg" alt="TELEGRAM" width="180" style="display:block;" /></a></td>
-    <td style="padding:0; border:none;"><a href="https://x.com"><img src="./dock_5.svg" alt="X" width="180" style="display:block;" /></a></td>
-  </tr>
-</table>
+
+<img src="./banner.svg" alt="NEKOSYS — FLOOR ZERO: SOUL ROULETTE" width="100%" />
+
+<br/><br/>
+
+**[ SITE // ARCHIVE ](https://mnnknekosys.github.io)** &nbsp;·&nbsp; **[ SOUNDCLOUD ](https://soundcloud.com)** &nbsp;·&nbsp; **[ YOUTUBE ](https://youtube.com)** &nbsp;·&nbsp; **[ TELEGRAM ](https://t.me/mnnknekosysmemo)** &nbsp;·&nbsp; **[ X ](https://x.com)**
+
 </div>
 
 <br/>
