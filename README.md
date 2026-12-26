@@ -1,14 +1,14 @@
 <div align="center">
 
-![MNNK NEKOSYS](./banner.svg)
+<img src="./banner.svg" alt="NEKOSYS" width="100%" />
 
-<br/>
+<br/><br/>
 
-[![Site](https://shields.io)](https://github.io)
-[![SoundCloud](https://shields.io)](https://soundcloud.com)
-[![YouTube](https://shields.io)](https://youtube.com)
-[![Telegram](https://shields.io)](https://t.me)
-[![X](https://shields.io)](https://x.com)
+<a href="https://github.io"><img src="./btn_site.svg" alt="SITE" /></a>
+<a href="https://soundcloud.com"><img src="./btn_sc.svg" alt="SOUNDCLOUD" /></a>
+<a href="https://youtube.com"><img src="./btn_yt.svg" alt="YOUTUBE" /></a>
+<a href="https://t.me"><img src="./btn_tg.svg" alt="TELEGRAM" /></a>
+<a href="https://x.com"><img src="./btn_x.svg" alt="X" /></a>
 
 </div>
 
@@ -25,7 +25,7 @@
       • <b>Devlog &amp; Lore:</b> <a href="https://github.io">mnnknekosys.github.io</a>
     </td>
     <td width="50%" valign="top">
-      <b><code>:: SOUND_ARCHIVE // AMCYR</code></b><br/><br/>
+      <b><code>:: SOUND_ARCHIVE // MNNK</code></b><br/><br/>
       <b>Original Music &amp; Game OST</b><br/>
       <sub>High-tempo electronic tracks and original indie game soundtracks.</sub><br/><br/>
       • <b>Genres:</b> Touhou-style, Breakcore, Hyperpop<br/>
@@ -34,13 +34,3 @@
     </td>
   </tr>
 </table>
-
-<div align="center">
-
-<br/>
-
-![Stats](https://vercel.app)
-
-![Streak](https://demolab.com)
-
-</div>
