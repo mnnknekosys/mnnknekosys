@@ -1,147 +1,313 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 886 522" width="100%" height="100%">
   <defs>
-    <!-- Градиенты -->
-    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#1a0000" />
-      <stop offset="100%" stop-color="#000000" />
+    <!-- Фоновая база -->
+    <radialGradient id="bg" cx="52%" cy="46%" r="65%">
+      <stop offset="0%" stop-color="#120305"/>
+      <stop offset="65%" stop-color="#070102"/>
+      <stop offset="100%" stop-color="#030001"/>
     </radialGradient>
-    <linearGradient id="neonText" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#ff0033" />
-      <stop offset="50%" stop-color="#ff3366" />
-      <stop offset="100%" stop-color="#ff0033" />
-    </linearGradient>
-    <linearGradient id="neonLine" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ff0033" stop-opacity="0.8" />
-      <stop offset="100%" stop-color="#ff0033" stop-opacity="0.2" />
-    </linearGradient>
 
-    <!-- Фильтры свечения -->
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="3" result="blur" />
+    <!-- Мягкое тёмно-красное пятно под радаром -->
+    <radialGradient id="radarHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff1a30" stop-opacity="0.16"/>
+      <stop offset="45%" stop-color="#8a0010" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Точечная матрица для FLOOR ZERO / SOUL ROULETTE -->
+    <pattern id="redDots" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" fill="#2a0005"/>
+      <circle cx="1.2" cy="1.2" r="1.15" fill="#ff1f33"/>
+      <circle cx="3.2" cy="3.2" r="0.75" fill="#c90014"/>
+    </pattern>
+
+    <!-- Скан-полосы + точки для NEKOSYS -->
+    <pattern id="whiteRedScan" width="5" height="4" patternUnits="userSpaceOnUse">
+      <rect width="5" height="4" fill="#1a0306"/>
+      <rect x="0" y="0" width="5" height="1.4" fill="#ff9aa6" fill-opacity="0.85"/>
+      <rect x="0" y="2" width="5" height="1.2" fill="#ff1f33" fill-opacity="0.8"/>
+    </pattern>
+
+    <!-- CRT горизонтальные линии -->
+    <pattern id="scanlines" width="4" height="3" patternUnits="userSpaceOnUse">
+      <rect width="4" height="3" fill="none"/>
+      <line x1="0" y1="1.5" x2="4" y2="1.5" stroke="#ff1a30" stroke-opacity="0.065" stroke-width="1"/>
+    </pattern>
+
+    <!-- Сетка в центре -->
+    <pattern id="microGrid" width="18" height="18" patternUnits="userSpaceOnUse">
+      <path d="M 18 0 L 0 0 0 18" fill="none" stroke="#6b000c" stroke-opacity="0.16" stroke-width="0.8"/>
+    </pattern>
+
+    <!-- Свечение только для горячих узлов -->
+    <filter id="hotGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="3.2" result="b"/>
       <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
-    <filter id="glowStrong" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="6" result="blur" />
+
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="1.6" result="b"/>
       <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
 
-    <!-- Стили -->
     <style>
-      .title { font-family: 'Courier New', monospace; font-size: 64px; font-weight: bold; fill: url(#neonText); letter-spacing: 4px; }
-      .subtitle { font-family: 'Courier New', monospace; font-size: 36px; font-weight: bold; fill: #ff3366; letter-spacing: 2px; }
-      .small-text { font-family: 'Courier New', monospace; font-size: 14px; fill: #ff6680; letter-spacing: 3px; }
-      .line { stroke: url(#neonLine); stroke-width: 1.5; fill: none; }
-      .node { fill: #ff0033; filter: url(#glow); }
-      .particle { fill: #ff3366; opacity: 0.6; }
+      .title {
+        font-family: 'Arial Black', 'Impact', 'Courier New', monospace;
+        font-size: 78px;
+        font-weight: 900;
+        letter-spacing: 7px;
+        fill: url(#whiteRedScan);
+        stroke: #ffc4cc;
+        stroke-width: 1.6;
+        paint-order: stroke fill;
+      }
+      .floor {
+        font-family: 'Courier New', monospace;
+        font-size: 64px;
+        font-weight: 900;
+        letter-spacing: 6px;
+        fill: url(#redDots);
+        stroke: #a80012;
+        stroke-width: 1.2;
+      }
+      .soul {
+        font-family: 'Courier New', monospace;
+        font-size: 29px;
+        font-weight: 700;
+        letter-spacing: 5px;
+        fill: url(#redDots);
+        stroke: #7d000d;
+        stroke-width: 0.9;
+      }
+      .thin { fill: none; stroke: #9e0616; stroke-width: 1.2; }
+      .dim { fill: none; stroke: #5c000a; stroke-width: 1; }
+      .faint { fill: none; stroke: #450007; stroke-width: 0.8; }
+      .dash { stroke-dasharray: 4 5; }
+      .dash2 { stroke-dasharray: 2 4; }
+      .core { fill: #ffd2d8; stroke: #ff1f33; stroke-width: 1.5; filter: url(#hotGlow); }
+      .node { fill: #ff1f33; stroke: #ff99a5; stroke-width: 0.8; filter: url(#softGlow); }
+      .card { fill: #160205; stroke: #b50919; stroke-width: 1.3; }
+      .cardInner { fill: none; stroke: #ff3346; stroke-width: 0.9; }
     </style>
   </defs>
 
-  <!-- Фон -->
-  <rect width="800" height="400" fill="url(#bgGlow)" />
+  <!-- Основной фон -->
+  <rect width="886" height="522" fill="url(#bg)"/>
+  <rect x="380" y="0" width="506" height="380" fill="url(#radarHalo)"/>
+  <rect x="315" y="155" width="255" height="205" fill="url(#microGrid)"/>
 
-  <!-- Фоновые линии и сетка (для глубины) -->
-  <g stroke="#ff0033" stroke-opacity="0.1" stroke-width="1">
-    <line x1="0" y1="100" x2="800" y2="100" />
-    <line x1="0" y1="200" x2="800" y2="200" />
-    <line x1="0" y1="300" x2="800" y2="300" />
-    <line x1="200" y1="0" x2="200" y2="400" />
-    <line x1="400" y1="0" x2="400" y2="400" />
-    <line x1="600" y1="0" x2="600" y2="400" />
+  <!-- Внешняя тонкая рамка и угловые скобки -->
+  <rect x="20" y="20" width="846" height="482" class="dim" stroke-opacity="0.55"/>
+  <g class="thin">
+    <path d="M 20 52 L 20 20 L 52 20"/>
+    <path d="M 834 20 L 866 20 L 866 52"/>
+    <path d="M 20 470 L 20 502 L 52 502"/>
+    <path d="M 834 502 L 866 502 L 866 470"/>
   </g>
 
-  <!-- Частицы (мерцающие) -->
-  <g class="particle">
-    <circle cx="50" cy="50" r="1.5">
-      <animate attributeName="opacity" values="0.2;0.8;0.2" dur="3s" repeatCount="indefinite" />
-    </circle>
-    <circle cx="750" cy="80" r="2">
-      <animate attributeName="opacity" values="0.8;0.2;0.8" dur="4s" repeatCount="indefinite" />
-    </circle>
-    <circle cx="120" cy="350" r="1">
-      <animate attributeName="opacity" values="0.3;0.9;0.3" dur="2.5s" repeatCount="indefinite" />
-    </circle>
-    <circle cx="700" cy="320" r="1.5">
-      <animate attributeName="opacity" values="0.6;0.1;0.6" dur="3.5s" repeatCount="indefinite" />
-    </circle>
-    <circle cx="400" cy="30" r="2">
-      <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite" />
-    </circle>
+  <!-- Центральная рамка с багуа и инь-ян -->
+  <g opacity="0.72">
+    <rect x="325" y="165" width="235" height="185" class="faint"/>
+    <rect x="341" y="179" width="203" height="157" class="faint" stroke-dasharray="12 6 2 6"/>
+    <circle cx="443" cy="260" r="74" class="faint" stroke-dasharray="3 7"/>
+    <circle cx="443" cy="260" r="56" class="faint"/>
+    <!-- Восьмиугольник / лучи багуа -->
+    <g class="faint" stroke="#8f0614" stroke-opacity="0.55">
+      <polygon points="443,204 483,220 499,260 483,300 443,316 403,300 387,260 403,220"/>
+      <line x1="443" y1="186" x2="443" y2="334"/>
+      <line x1="369" y1="260" x2="517" y2="260"/>
+      <line x1="391" y1="208" x2="495" y2="312"/>
+      <line x1="495" y1="208" x2="391" y2="312"/>
+    </g>
+    <!-- Инь-Ян -->
+    <g transform="translate(443 260)" filter="url(#softGlow)">
+      <circle r="22" fill="#110103" stroke="#9e0616" stroke-width="1.4"/>
+      <path d="M 0 -22 A 11 11 0 0 1 0 0 A 11 11 0 0 0 0 22 A 22 22 0 0 1 0 -22 Z" fill="#a30817" fill-opacity="0.85"/>
+      <circle cx="0" cy="-11" r="4" fill="#160205" stroke="#c30a1a" stroke-width="1"/>
+      <circle cx="0" cy="11" r="4" fill="#ff4d5c"/>
+      <circle r="22" fill="none" stroke="#5e000a" stroke-width="1" stroke-dasharray="2 3"/>
+    </g>
   </g>
 
-  <!-- Верхний левый декоративный угол -->
-  <path d="M 20 20 L 60 20 M 20 20 L 20 60" class="line" stroke-width="2" />
-  <!-- Нижний правый декоративный угол -->
-  <path d="M 780 380 L 740 380 M 780 380 L 780 340" class="line" stroke-width="2" />
+  <!-- НИЖНИЙ ЛЕВЫЙ БЛОК: Рулетка / Колесо -->
+  <g transform="translate(198, 392)">
+    <!-- Вертикальный пунктир вверх с треугольным маркером -->
+    <line x1="0" y1="-94" x2="0" y2="-128" stroke="#c40819" stroke-width="1.4" stroke-dasharray="4 4"/>
+    <polygon points="0,-134 -7,-120 7,-120" fill="#ff1f33" filter="url(#softGlow)"/>
 
-  <!-- Текст: NEKOSYS -->
-  <text x="40" y="120" class="title" filter="url(#glowStrong)">NEKOSYS</text>
+    <!-- Внешние кольца -->
+    <circle r="93" class="dim" stroke-dasharray="2 6"/>
+    <circle r="85" class="thin" stroke-dasharray="14 6 3 6"/>
+    <circle r="77" class="dim"/>
+    <circle r="31" class="dim" stroke-dasharray="5 4"/>
 
-  <!-- Текст: FLOOR ZERO -->
-  <text x="400" y="300" class="subtitle" text-anchor="middle" filter="url(#glow)">FLOOR ZERO</text>
-
-  <!-- Текст: SOUL ROULETTE -->
-  <text x="400" y="340" class="small-text" text-anchor="middle" filter="url(#glow)">SOUL ROULETTE</text>
-
-  <!-- Круглый символ (слева внизу) - "Рулетка" -->
-  <g transform="translate(150, 300)">
-    <circle cx="0" cy="0" r="60" class="line" stroke-width="1" />
-    <circle cx="0" cy="0" r="50" class="line" stroke-width="0.5" stroke-dasharray="4 2" />
-    <circle cx="0" cy="0" r="5" class="node" />
-    <!-- Вращающаяся внутренняя часть -->
+    <!-- Медленный шаг пунктирного кольца -->
     <g>
-      <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="20s" repeatCount="indefinite" />
-      <circle cx="0" cy="-30" r="3" class="node" />
-      <circle cx="25" cy="-15" r="2" class="node" />
-      <circle cx="25" cy="15" r="2" class="node" />
-      <circle cx="0" cy="30" r="3" class="node" />
-      <circle cx="-25" cy="15" r="2" class="node" />
-      <circle cx="-25" cy="-15" r="2" class="node" />
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="60s" repeatCount="indefinite"/>
+      <circle r="89" fill="none" stroke="#e01024" stroke-width="1" stroke-dasharray="2 12" opacity="0.7"/>
     </g>
+
+    <!-- 6 окружностей по кругу -->
+    <g class="dim" stroke="#9a0715" stroke-width="1.3">
+      <circle cx="0" cy="-54" r="22"/>
+      <circle cx="46.8" cy="-27" r="22"/>
+      <circle cx="46.8" cy="27" r="22"/>
+      <circle cx="0" cy="54" r="22"/>
+      <circle cx="-46.8" cy="27" r="22"/>
+      <circle cx="-46.8" cy="-27" r="22"/>
+    </g>
+
+    <!-- Нижний левый активный слот (как на оригинале) -->
+    <g transform="translate(-46.8 27)">
+      <circle r="20" fill="#ff1f33" fill-opacity="0.18" stroke="#ff2a3d" stroke-width="1.5" filter="url(#softGlow)"/>
+      <circle r="11" fill="#1a0204" stroke="#ff8a96" stroke-width="1.2"/>
+      <circle r="4" fill="#ffd2d8" filter="url(#hotGlow)"/>
+    </g>
+
+    <!-- Центральная звезда / крест -->
+    <circle r="17" fill="#120204" stroke="#ff2a3d" stroke-width="1.3"/>
+    <g stroke="#ff6673" stroke-width="1.4">
+      <line x1="-10" y1="0" x2="10" y2="0"/>
+      <line x1="0" y1="-10" x2="0" y2="10"/>
+      <line x1="-7" y1="-7" x2="7" y2="7"/>
+      <line x1="7" y1="-7" x2="-7" y2="7"/>
+    </g>
+    <circle r="3.2" class="core"/>
   </g>
 
-  <!-- Круглый символ (справа вверху) - "Мистический компас" -->
-  <g transform="translate(650, 100)">
-    <circle cx="0" cy="0" r="50" class="line" stroke-width="1" />
-    <circle cx="0" cy="0" r="35" class="line" stroke-width="0.5" stroke-dasharray="2 4" />
-    <circle cx="0" cy="0" r="5" class="node" filter="url(#glowStrong)" />
-    <!-- Лучи -->
-    <g class="line" stroke-width="1">
-      <line x1="0" y1="-50" x2="0" y2="-60" />
-      <line x1="0" y1="50" x2="0" y2="60" />
-      <line x1="-50" y1="0" x2="-60" y2="0" />
-      <line x1="50" y1="0" x2="60" y2="0" />
+  <!-- ВЕРХНИЙ ПРАВЫЙ БЛОК: Радар / Компас -->
+  <g transform="translate(660, 140)">
+    <!-- Оси и внешние лучи -->
+    <g class="faint" stroke="#7a000d" stroke-opacity="0.55">
+      <line x1="-185" y1="40" x2="175" y2="-35"/>
+      <line x1="-140" y1="-110" x2="135" y2="115"/>
+      <line x1="-150" y1="0" x2="150" y2="0"/>
+      <line x1="0" y1="-140" x2="0" y2="140"/>
     </g>
-    <!-- Вращающиеся элементы -->
+
+    <!-- Концентрические окружности радара -->
+    <circle r="112" class="faint" stroke-dasharray="3 8"/>
+    <circle r="86" class="dim" stroke-dasharray="8 6"/>
+    <circle r="58" class="dim"/>
+    <circle r="34" class="thin"/>
+    <circle r="17" class="thin" stroke="#ff3346"/>
+
+    <!-- Медленно вращающееся внешнее пунктирное кольцо -->
     <g>
-      <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="-360 0 0" dur="15s" repeatCount="indefinite" />
-      <path d="M 0 -35 L 10 0 L 0 35 L -10 0 Z" fill="none" stroke="#ff0033" stroke-width="1.5" filter="url(#glow)" />
+      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="45s" repeatCount="indefinite"/>
+      <circle r="96" fill="none" stroke="#ff1f33" stroke-width="0.9" stroke-dasharray="1 9" opacity="0.65"/>
+    </g>
+
+    <!-- Стрелки-наконечники на внутреннем кольце -->
+    <g fill="none" stroke="#ff3346" stroke-width="1.3">
+      <path d="M -13 -20 L -4 -24 L -7 -15"/>
+      <path d="M 14 -18 L 5 -23 L 11 -14"/>
+      <path d="M 18 10 L 11 16 L 9 7"/>
+      <path d="M -16 14 L -8 19 L -11 10"/>
+    </g>
+
+    <!-- Узлы на лучах и кольцах -->
+    <!-- Внутренний центр -->
+    <circle r="5.5" class="core">
+      <animate attributeName="opacity" values="1;0.55;1" dur="3.2s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Узлы среднего радиуса -->
+    <g class="node">
+      <rect x="-3.5" y="-50" width="7" height="7"/>
+      <rect x="42" y="-24" width="7" height="7"/>
+      <rect x="40" y="28" width="7" height="7"/>
+      <rect x="-2" y="52" width="7" height="7"/>
+      <rect x="-46" y="26" width="7" height="7"/>
+      <rect x="-44" y="-27" width="7" height="7"/>
+    </g>
+
+    <!-- Внешние узлы -->
+    <g class="node">
+      <circle cx="-124" cy="-6" r="3.5"/>
+      <circle cx="-86" cy="58" r="3.2"/>
+      <circle cx="-8" cy="96" r="3.5"/>
+      <circle cx="68" cy="72" r="3.2"/>
+      <circle cx="104" cy="20" r="3.8"/>
+      <circle cx="76" cy="-58" r="3.2"/>
+      <circle cx="10" cy="-82" r="3.5"/>
+      <circle cx="-54" cy="-64" r="3"/>
+      <circle cx="-88" cy="54" r="2.6"/>
     </g>
   </g>
 
-  <!-- Центральный мистический символ (Инь-Ян) -->
-  <g transform="translate(400, 200)">
-    <circle cx="0" cy="0" r="30" class="line" stroke-width="1.5" filter="url(#glow)" />
-    <path d="M 0 -30 A 15 15 0 0 1 0 0 A 15 15 0 0 0 0 30 A 30 30 0 0 1 0 -30" fill="none" stroke="#ff0033" stroke-width="1.5" filter="url(#glow)" />
-    <circle cx="0" cy="-15" r="4" class="node" />
-    <circle cx="0" cy="15" r="4" class="node" />
+  <!-- ПЛАВАЮЩИЕ КАРТОЧКИ / ТЕГИ (как в оригинале) -->
+  <g>
+    <!-- Верхние и вокруг NEKOSYS -->
+    <g transform="translate(290 76) rotate(-62)">
+      <rect x="-8" y="-15" width="16" height="30" rx="1.5" class="card"/>
+      <line x1="0" y1="-8" x2="0" y2="6" class="cardInner"/>
+      <circle cx="0" cy="-10" r="1.4" fill="#ff2a3d"/>
+    </g>
+    <g transform="translate(424 112) rotate(14)">
+      <rect x="-9" y="-17" width="18" height="34" rx="1.5" class="card"/>
+      <line x1="0" y1="-9" x2="0" y2="7" class="cardInner"/>
+      <circle cx="0" cy="-11" r="1.5" fill="#ff2a3d"/>
+    </g>
+    <g transform="translate(126 232) rotate(-60)">
+      <rect x="-8" y="-16" width="16" height="32" rx="1.5" class="card"/>
+      <line x1="0" y1="-9" x2="0" y2="6" class="cardInner"/>
+      <circle cx="0" cy="-11" r="1.4" fill="#ff2a3d"/>
+    </g>
+    <g transform="translate(326 304) rotate(18)">
+      <rect x="-7" y="-14" width="14" height="28" rx="1.5" class="card"/>
+      <line x1="0" y1="-7" x2="0" y2="5" class="cardInner"/>
+      <circle cx="0" cy="-9" r="1.2" fill="#ff2a3d"/>
+    </g>
+    <g transform="translate(528 334) rotate(-58)">
+      <rect x="-8" y="-16" width="16" height="32" rx="1.5" class="card"/>
+      <line x1="0" y1="-8" x2="0" y2="6" class="cardInner"/>
+      <circle cx="0" cy="-10" r="1.4" fill="#ff2a3d"/>
+    </g>
+    <g transform="translate(762 304) rotate(18)">
+      <rect x="-8" y="-16" width="16" height="32" rx="1.5" class="card"/>
+      <line x1="0" y1="-8" x2="0" y2="6" class="cardInner"/>
+      <circle cx="0" cy="-10" r="1.4" fill="#ff2a3d"/>
+    </g>
+    <g transform="translate(78 446) rotate(-60)">
+      <rect x="-6" y="-12" width="12" height="24" rx="1.5" class="card" opacity="0.75"/>
+    </g>
+    <g transform="translate(408 464) rotate(18)">
+      <rect x="-8" y="-15" width="16" height="30" rx="1.5" class="card"/>
+      <line x1="0" y1="-8" x2="0" y2="5" class="cardInner"/>
+      <circle cx="0" cy="-10" r="1.3" fill="#ff2a3d"/>
+    </g>
   </g>
 
-  <!-- Декоративные линии, соединяющие элементы -->
-  <g class="line" stroke-width="0.8" opacity="0.5">
-    <line x1="150" y1="300" x2="400" y2="200" />
-    <line x1="650" y1="100" x2="400" y2="200" />
+  <!-- ДИАГОНАЛЬНЫЕ ВСПЫШКИ-РОМБЫ -->
+  <g fill="#ff3346" filter="url(#softGlow)">
+    <!-- Центральная группа (над FLOOR ZERO) -->
+    <polygon points="448,168 454,178 448,188 442,178"/>
+    <polygon points="478,188 484,196 478,204 472,196"/>
+    <polygon points="486,205 491,212 486,219 481,212"/>
+    <polygon points="512,216 518,223 512,230 506,223"/>
+    <!-- Группа слева от FLOOR ZERO -->
+    <polygon points="410,338 416,346 410,354 404,346"/>
+    <polygon points="382,364 389,372 382,380 375,372"/>
+    <polygon points="402,384 408,391 402,398 396,391"/>
+    <polygon points="354,392 360,398 354,404 348,398"/>
   </g>
 
-  <!-- Маленькие "карты" или "чипы", парящие в воздухе (как на оригинале) -->
-  <g filter="url(#glow)">
-    <rect x="100" y="150" width="15" height="25" rx="2" fill="none" stroke="#ff0033" stroke-width="1.5" transform="rotate(-15 107 162)" />
-    <rect x="700" y="250" width="15" height="25" rx="2" fill="none" stroke="#ff0033" stroke-width="1.5" transform="rotate(10 707 262)" />
-    <rect x="250" y="80" width="12" height="20" rx="2" fill="none" stroke="#ff0033" stroke-width="1" transform="rotate(25 256 90)" />
-  </g>
+  <!-- ГЛАВНЫЙ ЗАГОЛОВОК: NEKOSYS -->
+  <text x="62" y="166" class="title">NEKOSYS</text>
+
+  <!-- ПОДЗАГОЛОВКИ: FLOOR ZERO / SOUL ROULETTE -->
+  <text x="416" y="390" class="floor">FLOOR ZERO</text>
+  <text x="448" y="448" class="soul">SOUL ROULETTE</text>
+
+  <!-- Общий CRT-оверлей (скан-линии + лёгкое мерцание) -->
+  <rect width="886" height="522" fill="url(#scanlines)" pointer-events="none">
+    <animate attributeName="opacity" values="0.85;1;0.78;0.95;0.85" dur="7s" repeatCount="indefinite"/>
+  </rect>
 </svg>
